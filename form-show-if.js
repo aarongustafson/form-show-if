@@ -301,6 +301,13 @@ export class FormShowIfElement extends HTMLElement {
 		}
 	}
 	__toggleClasses() {
+		if (
+			this.__nativeHiddenWrapper &&
+			this.__nativeHiddenWrapper !== this.__$wrapper
+		) {
+			this.__nativeHiddenWrapper.hidden = false;
+			this.__nativeHiddenWrapper = null;
+		}
 		const tokens = [this.__enabledClass, this.__disabledClass].filter(
 			Boolean,
 		);

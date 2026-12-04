@@ -1,5 +1,40 @@
 import { test, expect } from '@playwright/test';
 
+test('refresh releases old native hiding when a new inner wrapper is introduced', async ({
+	page,
+}) => {
+	await fixture(page);
+	expect(
+		await page.evaluate(() => {
+			const host = document.querySelector('form-show-if');
+			const wrapper = host.querySelector('.authored');
+			const field = host.querySelector('input');
+			wrapper.replaceWith(...wrapper.childNodes);
+			host.refresh();
+			const hiddenOnHost = host.hidden;
+			wrapper.append(...host.childNodes);
+			host.append(wrapper);
+			host.closest('form').querySelector('[name=controller]').value =
+				'yes';
+			const shown = host.refresh();
+			return {
+				hiddenOnHost,
+				shown,
+				hostHidden: host.hidden,
+				wrapperHidden: wrapper.hidden,
+				disabled: field.disabled,
+			};
+		}),
+	).toEqual({
+		hiddenOnHost: true,
+		shown: true,
+		hostHidden: false,
+		wrapperHidden: false,
+		disabled: false,
+	});
+	await expect(page.locator('[name=details]')).toBeVisible();
+});
+
 for (const initiallyShown of [false, true]) {
 	for (const afterReattach of [false, true]) {
 		test(`reconnect cleans replaced ${initiallyShown ? 'enabled' : 'disabled'} classes (${afterReattach ? 'after reattach' : 'detached'})`, async ({

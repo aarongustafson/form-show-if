@@ -138,7 +138,8 @@ field, same-name siblings, and containing form, clear cached controller referenc
 and reevaluate synchronously. It returns `isShown`, not a validity result. An early
 call can complete pending initial setup. It throws a `DOMException` named
 `InvalidStateError` when disconnected, or `NotFoundError` without an eligible field.
-It preserves native field nodes and entered values.
+It preserves native field nodes and entered values. If the managed wrapper changes,
+it removes component-applied hiding and state classes from the previous wrapper.
 
 ### Events
 
