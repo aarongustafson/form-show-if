@@ -17,6 +17,7 @@ export class FormShowIfElement extends HTMLElement {
 		this.__boundCheckIfShouldShow = null;
 		this.__boundHandleReset = null;
 		this.__rafId = null;
+		this.__resetRafId = null;
 	}
 
 	attributeChangedCallback(name, oldValue, newValue) {
@@ -131,6 +132,10 @@ export class FormShowIfElement extends HTMLElement {
 
 	disconnectedCallback() {
 		// Clean up event listeners to prevent memory leaks
+		if (this.__resetRafId !== null) {
+			cancelAnimationFrame(this.__resetRafId);
+			this.__resetRafId = null;
+		}
 		if (this.__rafId !== null) {
 			cancelAnimationFrame(this.__rafId);
 			this.__rafId = null;
@@ -190,8 +195,11 @@ export class FormShowIfElement extends HTMLElement {
 	}
 
 	__handleReset() {
-		// Use requestAnimationFrame for better performance than setTimeout
-		requestAnimationFrame(() => {
+		if (this.__resetRafId !== null) {
+			return;
+		}
+		this.__resetRafId = requestAnimationFrame(() => {
+			this.__resetRafId = null;
 			this.__checkIfShouldShow();
 		});
 	}

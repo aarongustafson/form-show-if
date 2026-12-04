@@ -29,6 +29,7 @@ test('live classes replace stale tokens and native hiding without losing field s
 		window.originalField = host.querySelector('input');
 		host.disabledClass = 'unavailable';
 	});
+
 	await expect(wrapper).toBeVisible();
 	await expect(wrapper).toHaveClass('authored unavailable');
 	await expect(field).toBeDisabled();
@@ -67,4 +68,47 @@ test('live classes replace stale tokens and native hiding without losing field s
 		host.disabledClass = null;
 	});
 	await expect(wrapper).toBeHidden();
+});
+
+test('disconnect cancels deferred reset and reconnect uses the current form', async ({
+	page,
+}) => {
+	await fixture(page);
+	await page.locator('[name=controller]').fill('yes');
+	await expect(page.locator('[name=details]')).toBeEnabled();
+	expect(
+		await page.evaluate(async () => {
+			const host = document.querySelector('form-show-if');
+			const field = host.querySelector('input');
+			const oldForm = host.closest('form');
+			let checks = 0;
+			const check = host.__checkIfShouldShow;
+			host.__checkIfShouldShow = function () {
+				checks++;
+				return check.call(this);
+			};
+			oldForm.reset();
+			host.remove();
+			await new Promise(requestAnimationFrame);
+			const disconnectedChecks = checks;
+			const form = document.createElement('form');
+			form.innerHTML = '<input name="controller">';
+			document.body.append(form);
+			form.append(host);
+			await new Promise(requestAnimationFrame);
+			oldForm.querySelector('input').value = 'yes';
+			oldForm.dispatchEvent(new Event('input', { bubbles: true }));
+			return {
+				disconnectedChecks,
+				disabled: field.disabled,
+				sameField: field === host.querySelector('input'),
+				value: field.value,
+			};
+		}),
+	).toEqual({
+		disconnectedChecks: 0,
+		disabled: true,
+		sameField: true,
+		value: 'retained',
+	});
 });

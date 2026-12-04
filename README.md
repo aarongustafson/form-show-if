@@ -134,7 +134,9 @@ delegates visibility to your styles.
 `enabled-class` is added only while available; `disabled-class` is added only while
 unavailable. The component does not supply either class’s styles. Disconnection
 cancels pending initialization, removes delegated listeners, and clears cached
-references. Reconnection reevaluates the existing fields; disconnection alone
+references. Repeated resets share one deferred evaluation after the browser
+resets its controls; disconnection cancels that pending evaluation too.
+Reconnection reevaluates the existing fields; disconnection alone
 does not undo their last `hidden` or `disabled` state.
 
 ## Examples
