@@ -39,6 +39,29 @@
 							"type": { "text": "string | null" },
 							"default": "null",
 							"description": "A single authored class token applied when available. Alone, it does not replace native hiding when unavailable."
+						},
+						{
+							"kind": "field",
+							"name": "isShown",
+							"readonly": true,
+							"type": { "text": "boolean" },
+							"default": "false",
+							"description": "Last evaluated logical condition match, not computed CSS visibility or validity. Initially false; retained while detached."
+						},
+						{
+							"kind": "method",
+							"name": "refresh",
+							"return": { "type": { "text": "boolean" } },
+							"description": "Synchronously rediscover the native fields and form, clear condition caches, and return logical availability. Initial setup/reconnect are silent. Throws InvalidStateError when detached or NotFoundError without an eligible field."
+						}
+					],
+					"events": [
+						{
+							"name": "form-show-if:change",
+							"type": {
+								"text": "CustomEvent<FormShowIfChangeDetail>"
+							},
+							"description": "Bubbling, composed, non-cancelable notification after a real logical change commits native disabled/hidden/classes. Detail contains isShown and previousIsShown booleans only. Initial setup/reconnect are silent."
 						}
 					],
 					"attributes": [
