@@ -1,5 +1,36 @@
 import { test, expect } from '@playwright/test';
 
+for (const initiallyShown of [false, true]) {
+	for (const afterReattach of [false, true]) {
+		test(`reconnect cleans replaced ${initiallyShown ? 'enabled' : 'disabled'} classes (${afterReattach ? 'after reattach' : 'detached'})`, async ({
+			page,
+		}) => {
+			await fixture(
+				page,
+				'enabled-class="old-enabled" disabled-class="old-disabled"',
+			);
+			if (initiallyShown)
+				await page.locator('[name=controller]').fill('yes');
+			const host = page.locator('form-show-if');
+			await expect(host.locator('.authored')).toHaveClass(
+				`authored old-${initiallyShown ? 'enabled' : 'disabled'}`,
+			);
+			await host.evaluate((host, afterReattach) => {
+				const form = host.closest('form');
+				host.remove();
+				if (afterReattach) form.append(host);
+				host.enabledClass = 'new-enabled';
+				host.disabledClass = 'new-disabled';
+				if (!afterReattach) form.append(host);
+			}, afterReattach);
+			await expect(host.locator('.authored')).toHaveClass(
+				`authored new-${initiallyShown ? 'enabled' : 'disabled'}`,
+			);
+			await expect(host.locator('input')).toHaveValue('retained');
+		});
+	}
+}
+
 async function fixture(page, attributes = '') {
 	await page.goto('/demo/index.html');
 	await page.setContent(`<form>
