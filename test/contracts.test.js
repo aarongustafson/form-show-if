@@ -32,6 +32,17 @@ it('authors permanent Code-first hosts, unique anchors and complete condition de
 			}
 			const shown = document.createElement('template');
 			shown.innerHTML = pair.querySelector('code').textContent;
+			const liveNames = new Set(
+				[...pair.querySelectorAll('.demo [name]')].map((field) =>
+					field.getAttribute('name'),
+				),
+			);
+			for (const field of shown.content.querySelectorAll('[name]')) {
+				expect(
+					liveNames.has(field.getAttribute('name')),
+					`${name}: displayed ${field.getAttribute('name')} exists in the live example`,
+				).toBe(true);
+			}
 			const liveHosts = [...pair.querySelectorAll('.demo form-show-if')];
 			const shownHosts = [
 				...shown.content.querySelectorAll('form-show-if'),
