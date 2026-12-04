@@ -182,6 +182,24 @@ describe('FormShowIfElement', () => {
 	});
 
 	describe('Attribute reactions', () => {
+		it('preserves authored hidden when class-controlled visibility is configured initially', async () => {
+			const form = createForm(`<input name="controller">
+				<form-show-if conditions="controller=yes" disabled-class="unavailable">
+					<div hidden><label>Details <input name="details"></label></div>
+				</form-show-if>`);
+			const host = form.querySelector('form-show-if');
+			const wrapper = host.querySelector('div');
+			await waitFor(() =>
+				expect(host.querySelector('input').disabled).toBe(true),
+			);
+			expect(wrapper.hidden).toBe(true);
+			const controller = form.querySelector('input');
+			controller.value = 'yes';
+			fireEvent.input(controller);
+			expect(host.querySelector('input').disabled).toBe(false);
+			expect(wrapper.hidden).toBe(true);
+		});
+
 		it.each([false, true])(
 			'cleans detached class changes before setup (change after reattach: %s)',
 			async (afterReattach) => {
