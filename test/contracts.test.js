@@ -5,6 +5,58 @@ import { FormShowIfElement } from '../form-show-if.js';
 
 const read = (path) => readFile(new URL(path, import.meta.url), 'utf8');
 
+it('authors permanent Code-first hosts, unique anchors and complete condition dependencies', async () => {
+	for (const name of ['index.html', 'esm.html', 'unpkg.html']) {
+		const template = document.createElement('template');
+		template.innerHTML = await read(`../demo/${name}`);
+		const page = template.content;
+		expect(
+			page.querySelector('#demo-tabs-controls button'),
+			name,
+		).not.toBeNull();
+		const ids = [...page.querySelectorAll('[id]')].map((node) => node.id);
+		expect(new Set(ids).size, name).toBe(ids.length);
+		for (const pair of page.querySelectorAll('.code-demo-pair')) {
+			expect(pair.closest('.demo-section').id, name).not.toBe('');
+			const host = pair.querySelector(
+				':scope > tabbed-interface[data-demo-tabs]',
+			);
+			expect(host?.getAttribute('presentation'), name).toBe('linear');
+			for (const kind of ['code', 'live']) {
+				expect(
+					host.querySelector(
+						`:scope > [data-demo-tab="${kind}"][hidden]`,
+					),
+					name,
+				).not.toBeNull();
+			}
+			const shown = document.createElement('template');
+			shown.innerHTML = pair.querySelector('code').textContent;
+			const liveHosts = [...pair.querySelectorAll('.demo form-show-if')];
+			const shownHosts = [
+				...shown.content.querySelectorAll('form-show-if'),
+			];
+			shownHosts.forEach((element, index) => {
+				expect(element.getAttribute('conditions'), name).toBe(
+					liveHosts[index].getAttribute('conditions'),
+				);
+				for (const condition of element
+					.getAttribute('conditions')
+					.split('||')) {
+					const controller = condition.split('=')[0];
+					expect(
+						[...shown.content.querySelectorAll('[name]')].some(
+							(field) =>
+								field.getAttribute('name') === controller,
+						),
+						`${name}: ${controller}`,
+					).toBe(true);
+				}
+			});
+		}
+	}
+});
+
 it('trims block-edge margins inside demo sections', async () => {
 	const styles = await read('../demo/demo-shell.css');
 	expect(styles).toMatch(

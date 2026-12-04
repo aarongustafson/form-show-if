@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 import { expectNativeFocus, readDemoStyles } from './demo-fixture.js';
+import { configureDemoTabs, expectLinearDemo } from './tabs-fixture.js';
 
 test.beforeEach(async ({ page }) => {
 	await page.route(
@@ -128,6 +129,7 @@ async function measurements(locator) {
 }
 
 async function demo(page, name = 'index.html') {
+	await configureDemoTabs(page);
 	await page.route('https://esm.sh/**', (route) =>
 		route.fulfill({ contentType: 'text/javascript', body: source }),
 	);
@@ -144,6 +146,75 @@ async function demo(page, name = 'index.html') {
 	await expect(
 		page.locator('form-show-if input, form-show-if select').first(),
 	).toBeDisabled();
+	await expectLinearDemo(page);
+}
+
+for (const name of ['index.html', 'esm.html', 'unpkg.html']) {
+	test(`${name}: demo tab changes preserve logical availability, fields and entered values`, async ({
+		page,
+	}) => {
+		await demo(page, name);
+		const pair = page.locator('.code-demo-pair').first();
+		const form = pair.locator('form');
+		const controller = form.locator('input, select').first();
+		if (name === 'index.html') await controller.fill('reader@example.com');
+		else await controller.selectOption('email');
+		const host = pair.locator('form-show-if');
+		const field = host.locator('input');
+		await expect(field).toBeEnabled();
+		await expect(field).toBeVisible();
+		await field.fill(
+			name === 'index.html' ? '1234567' : 'reader@example.com',
+		);
+		await host.evaluate((host) => {
+			window.demoState = {
+				field: host.querySelector('input'),
+				changes: 0,
+			};
+			host.addEventListener('form-show-if:change', () => {
+				window.demoState.changes++;
+			});
+		});
+		const toggle = page.getByRole('button', {
+			name: 'Use tabs for examples',
+			exact: true,
+		});
+		await toggle.click();
+		const codeTab = pair.getByRole('tab', { name: 'Code', exact: true });
+		await expect(codeTab).toHaveAttribute('aria-selected', 'true');
+		await codeTab.focus();
+		await page.keyboard.press('ArrowRight');
+		await page.keyboard.press('Enter');
+		await field.focus();
+		await expect(field).toBeFocused();
+		await toggle.click();
+		await expectLinearDemo(page);
+		await toggle.click();
+		await pair
+			.getByRole('tab', { name: 'Live example', exact: true })
+			.click();
+		expect(
+			await host.evaluate((host) => ({
+				sameField:
+					host.querySelector('input') === window.demoState.field,
+				shown: host.isShown,
+				changes: window.demoState.changes,
+				disabled: host.querySelector('input').disabled,
+				submitted: new FormData(host.closest('form')).get(
+					host.querySelector('input').name,
+				),
+			})),
+		).toEqual({
+			sameField: true,
+			shown: true,
+			changes: 0,
+			disabled: false,
+			submitted: name === 'index.html' ? '1234567' : 'reader@example.com',
+		});
+		await form.evaluate((form) => form.reset());
+		await expect(field).toBeDisabled();
+		await expect(field).toBeHidden();
+	});
 }
 
 test('all 19 palettes preserve reading, fields, disabled-state labels and controls', async ({
@@ -512,16 +583,21 @@ for (const name of ['index.html', 'esm.html', 'unpkg.html']) {
 			// Read both rectangles together: Firefox may scroll the focused field
 			// into view between separate protocol calls after a viewport resize.
 			const measurePair = () =>
-				pair.evaluate((element) => ({
-					codeBox: element
-						.querySelector(':scope > .code-panel')
-						.getBoundingClientRect()
-						.toJSON(),
-					liveBox: element
-						.querySelector(':scope > .demo')
-						.getBoundingClientRect()
-						.toJSON(),
-				}));
+				pair.evaluate((element) => {
+					const host = element.querySelector(
+						':scope > tabbed-interface[data-demo-tabs]',
+					);
+					return {
+						codeBox: host
+							.querySelector(':scope > .code-panel')
+							.getBoundingClientRect()
+							.toJSON(),
+						liveBox: host
+							.querySelector(':scope > .demo')
+							.getBoundingClientRect()
+							.toJSON(),
+					};
+				});
 			await expect
 				.poll(async () => {
 					const { codeBox, liveBox } = await measurePair();
