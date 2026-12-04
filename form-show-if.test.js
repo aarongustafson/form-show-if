@@ -564,6 +564,40 @@ describe('FormShowIfElement', () => {
 	});
 
 	describe('Form reset', () => {
+		it('coalesces resets and cancels pending evaluation on disconnect', async () => {
+			const form = createForm(`
+				<input name="choice">
+				<form-show-if conditions="choice=yes"><label>Details <input name="details"></label></form-show-if>
+			`);
+			const host = form.querySelector('form-show-if');
+			await waitFor(() =>
+				expect(host.querySelector('input').disabled).toBe(true),
+			);
+			const callbacks = new Map();
+			let nextId = 0;
+			const request = vi
+				.spyOn(globalThis, 'requestAnimationFrame')
+				.mockImplementation((callback) => {
+					callbacks.set(++nextId, callback);
+					return nextId;
+				});
+			const cancel = vi
+				.spyOn(globalThis, 'cancelAnimationFrame')
+				.mockImplementation((id) => {
+					callbacks.delete(id);
+				});
+			try {
+				form.reset();
+				form.reset();
+				expect(callbacks.size).toBe(1);
+				host.remove();
+				expect(callbacks.size).toBe(0);
+			} finally {
+				request.mockRestore();
+				cancel.mockRestore();
+			}
+		});
+
 		it('should re-evaluate visibility when form is reset', async () => {
 			container.innerHTML = `
 				<form>
