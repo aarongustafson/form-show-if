@@ -7,6 +7,24 @@ afterEach(() => {
 	document.body.replaceChildren();
 });
 
+it('refresh releases component-owned ancestor hiding when the managed wrapper changes', async () => {
+	const host = fixture();
+	await waitFor(() => expect(host.hidden).toBe(true));
+	const label = host.querySelector('label');
+	const field = host.querySelector('input');
+	const wrapper = document.createElement('div');
+	host.append(wrapper);
+	wrapper.append(label);
+	expect(host.refresh()).toBe(false);
+	expect(host.hidden).toBe(false);
+	expect(wrapper.hidden).toBe(true);
+	document.querySelector('[name=controller]').value = 'yes';
+	expect(host.refresh()).toBe(true);
+	expect(wrapper.hidden).toBe(false);
+	expect(field.disabled).toBe(false);
+	expect(host.querySelector('input')).toBe(field);
+});
+
 function fixture(value = '') {
 	document.body.innerHTML = `<form><input name="controller" value="${value}">
 		<form-show-if conditions="controller=yes"><label>Details <input name="details" value="retained"></label></form-show-if></form>`;
