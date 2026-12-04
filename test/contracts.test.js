@@ -30,36 +30,38 @@ it('authors permanent Code-first hosts, unique anchors and complete condition de
 					name,
 				).not.toBeNull();
 			}
-			const shown = document.createElement('template');
-			shown.innerHTML = pair.querySelector('code').textContent;
+			const shown = pair.querySelector('code').textContent;
+			const shownNames = [
+				...shown.matchAll(
+					/<(?:input|select|textarea)\b[^>]*\bname="([^"]+)"/g,
+				),
+			].map((match) => match[1]);
 			const liveNames = new Set(
 				[...pair.querySelectorAll('.demo [name]')].map((field) =>
 					field.getAttribute('name'),
 				),
 			);
-			for (const field of shown.content.querySelectorAll('[name]')) {
+			for (const fieldName of shownNames) {
 				expect(
-					liveNames.has(field.getAttribute('name')),
-					`${name}: displayed ${field.getAttribute('name')} exists in the live example`,
+					liveNames.has(fieldName),
+					`${name}: displayed ${fieldName} exists in the live example`,
 				).toBe(true);
 			}
 			const liveHosts = [...pair.querySelectorAll('.demo form-show-if')];
-			const shownHosts = [
-				...shown.content.querySelectorAll('form-show-if'),
-			];
-			shownHosts.forEach((element, index) => {
-				expect(element.getAttribute('conditions'), name).toBe(
+			const shownConditions = [
+				...shown.matchAll(
+					/<form-show-if\b[^>]*\bconditions="([^"]*)"/g,
+				),
+			].map((match) => match[1]);
+			expect(shownConditions.length, name).toBe(liveHosts.length);
+			shownConditions.forEach((conditions, index) => {
+				expect(conditions, name).toBe(
 					liveHosts[index].getAttribute('conditions'),
 				);
-				for (const condition of element
-					.getAttribute('conditions')
-					.split('||')) {
+				for (const condition of conditions.split('||')) {
 					const controller = condition.split('=')[0];
 					expect(
-						[...shown.content.querySelectorAll('[name]')].some(
-							(field) =>
-								field.getAttribute('name') === controller,
-						),
+						shownNames.includes(controller),
 						`${name}: ${controller}`,
 					).toBe(true);
 				}
