@@ -182,6 +182,34 @@ describe('FormShowIfElement', () => {
 	});
 
 	describe('Attribute reactions', () => {
+		it.each([false, true])(
+			'cleans detached class changes before setup (change after reattach: %s)',
+			async (afterReattach) => {
+				const form = createForm(`
+				<input name="controller">
+				<form-show-if conditions="controller=yes" disabled-class="old-disabled" enabled-class="old-enabled">
+					<label>Details <input name="details" value="retained"></label>
+				</form-show-if>
+			`);
+				const host = form.querySelector('form-show-if');
+				await waitFor(() =>
+					expect(host.classList.contains('old-disabled')).toBe(true),
+				);
+				host.remove();
+				if (afterReattach) form.append(host);
+				host.disabledClass = 'new-disabled';
+				host.enabledClass = 'new-enabled';
+				if (!afterReattach) form.append(host);
+				await waitFor(() =>
+					expect(host.className).toBe('new-disabled'),
+				);
+				const controller = form.querySelector('input');
+				controller.value = 'yes';
+				fireEvent.input(controller);
+				expect(host.className).toBe('new-enabled');
+			},
+		);
+
 		it('migrates state classes and hidden in place when configuration changes', async () => {
 			const form = createForm(`
 				<input name="controller">

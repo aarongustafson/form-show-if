@@ -14,6 +14,8 @@ export class FormShowIfElement extends HTMLElement {
 		this.__is_shown = null;
 		this.__disabledClass = null;
 		this.__enabledClass = null;
+		this.__appliedClassWrapper = null;
+		this.__appliedClassTokens = [];
 		this.__boundCheckIfShouldShow = null;
 		this.__boundHandleReset = null;
 		this.__rafId = null;
@@ -33,18 +35,12 @@ export class FormShowIfElement extends HTMLElement {
 				}
 				break;
 			case 'disabled-class':
-				if (oldValue && this.__$wrapper) {
-					this.__$wrapper.classList.remove(oldValue);
-				}
 				this.__disabledClass = newValue || null;
 				if (this.isConnected && this.__$wrapper) {
 					this.__toggleClasses();
 				}
 				break;
 			case 'enabled-class':
-				if (oldValue && this.__$wrapper) {
-					this.__$wrapper.classList.remove(oldValue);
-				}
 				this.__enabledClass = newValue || null;
 				if (this.isConnected && this.__$wrapper) {
 					this.__toggleClasses();
@@ -247,11 +243,24 @@ export class FormShowIfElement extends HTMLElement {
 		}
 	}
 	__toggleClasses() {
+		const tokens = [this.__enabledClass, this.__disabledClass].filter(
+			Boolean,
+		);
+		for (const token of this.__appliedClassTokens) {
+			if (
+				this.__appliedClassWrapper !== this.__$wrapper ||
+				!tokens.includes(token)
+			) {
+				this.__appliedClassWrapper.classList.remove(token);
+			}
+		}
 		this.__toggleEnabledClass();
 		this.__toggleDisabledClass();
 		if (this.__$wrapper) {
 			this.__$wrapper.hidden = !this.__disabledClass && !this.__is_shown;
 		}
+		this.__appliedClassWrapper = this.__$wrapper;
+		this.__appliedClassTokens = tokens;
 	}
 
 	// Show / Hide Logic
