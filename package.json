@@ -38,6 +38,7 @@
 			"import": "./form-show-if.js"
 		},
 		"./define.js": {
+			"types": "./define.d.ts",
 			"import": "./define.js"
 		},
 		"./custom-elements.json": "./custom-elements.json"
@@ -46,6 +47,7 @@
 		"form-show-if.js",
 		"form-show-if.d.ts",
 		"define.js",
+		"define.d.ts",
 		"index.js",
 		"custom-elements.json",
 		"README.md",
@@ -58,6 +60,7 @@
 		"test": "vitest",
 		"test:ui": "vitest --ui",
 		"test:run": "vitest run",
+		"test:types": "tsc --noEmit --strict --module nodenext --target es2022 --types node test/types.ts && tsc --noEmit --strict --module nodenext --target es2022 --types node test/registration-types.ts",
 		"test:coverage": "vitest run --coverage",
 		"test:browser": "playwright test",
 		"demo:check": "node scripts/check-demo-shared.js",
@@ -81,6 +84,7 @@
 		"eslint-config-prettier": "^10.1.8",
 		"happy-dom": "^21.0.4",
 		"prettier": "^3.9.9",
+		"typescript": "^7.0.2",
 		"vitest": "^5.0.5",
 		"microlighter": "2.2.0"
 	},

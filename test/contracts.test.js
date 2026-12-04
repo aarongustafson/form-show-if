@@ -56,7 +56,10 @@ it('describes the real reflected attributes and properties', async () => {
 			declaration.members.find((entry) => entry.name === property).type
 				.text,
 		).toBe('string | null');
-		expect(types).toContain(`${property}: string | null`);
+		expect(types).toContain(`get ${property}(): string | null`);
+		expect(types).toContain(
+			`set ${property}(value: string | null | undefined)`,
+		);
 	}
 	expect(declaration.superclass.name).toBe('HTMLElement');
 });

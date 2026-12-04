@@ -1,3 +1,11 @@
+/** @typedef {{ isShown: boolean, previousIsShown: boolean }} FormShowIfChangeDetail */
+
+/**
+ * Conditional logical availability, not computed CSS visibility.
+ * @element form-show-if
+ * @fires {CustomEvent<FormShowIfChangeDetail>} form-show-if:change - Emitted after
+ * a logical change commits. Initial setup and reconnect are silent.
+ */
 export class FormShowIfElement extends HTMLElement {
 	static get observedAttributes() {
 		return ['conditions', 'disabled-class', 'enabled-class'];
@@ -11,11 +19,13 @@ export class FormShowIfElement extends HTMLElement {
 		this.__$fields = [];
 		this.__conditions = [];
 		this.__fieldCache = Object.create(null);
-		this.__is_shown = null;
+		this.__is_shown = false;
+		this.__connectedReady = false;
+		this.__needsSync = false;
 		this.__disabledClass = null;
 		this.__enabledClass = null;
-		this.__boundCheckIfShouldShow = null;
-		this.__boundHandleReset = null;
+		this.__boundCheckIfShouldShow = () => this.__checkIfShouldShow();
+		this.__boundHandleReset = this.__handleReset.bind(this);
 		this.__rafId = null;
 		this.__resetRafId = null;
 	}
@@ -86,6 +96,46 @@ export class FormShowIfElement extends HTMLElement {
 		}
 	}
 
+	/** Last evaluated logical availability; retained while detached. */
+	get isShown() {
+		return this.__is_shown;
+	}
+
+	/**
+	 * Rediscover fields/form and synchronously recompute logical availability.
+	 * @returns {boolean} Condition match, not computed visibility or validity.
+	 * @throws {DOMException} InvalidStateError if detached; NotFoundError without a field.
+	 */
+	refresh() {
+		if (!this.isConnected) {
+			throw new DOMException(
+				'Connect form-show-if before calling refresh().',
+				'InvalidStateError',
+			);
+		}
+		const field = this.__findField();
+		if (!field) {
+			throw new DOMException(
+				'form-show-if requires an input, select, or textarea.',
+				'NotFoundError',
+			);
+		}
+		const emitChanges = this.__connectedReady;
+		if (this.__rafId !== null) {
+			cancelAnimationFrame(this.__rafId);
+			this.__rafId = null;
+		}
+		this.__bindField(field);
+		this.__checkIfShouldShow(emitChanges);
+		return this.isShown;
+	}
+
+	__findField() {
+		return this.querySelector(
+			'input:not([type=submit],[type=reset],[type=image],[type=button]),select,textarea',
+		);
+	}
+
 	__upgradeProperty(prop) {
 		if (Object.prototype.hasOwnProperty.call(this, prop)) {
 			const value = this[prop];
@@ -98,36 +148,42 @@ export class FormShowIfElement extends HTMLElement {
 		this.__upgradeProperty('conditions');
 		this.__upgradeProperty('disabledClass');
 		this.__upgradeProperty('enabledClass');
-		// Ensures Light DOM is available - use rAF for better performance
+		this.__$form = this.closest('form') || document.body;
+		this.__addObservers();
 		this.__rafId = requestAnimationFrame(() => {
 			this.__rafId = null;
-			this.__$wrapper = this;
-			this.__$field = this.querySelector(
-				'input:not([type=submit],[type=reset],[type=image],[type=button]),select,textarea',
-			);
-			this.__$form = this.closest('form') || document.body;
-			this.__$fields = this.__$field ? [this.__$field] : [];
-			if (!this.__$field) {
+			if (!this.isConnected) {
 				return;
 			}
-
-			// Parse conditions once and cache
-			const conditionsAttr = this.conditions;
-			this.__conditions = conditionsAttr
-				? conditionsAttr.split('||')
-				: [];
-
-			this.__is_shown = null;
-			this.__disabledClass = this.disabledClass;
-			this.__enabledClass = this.enabledClass;
-			this.__fieldCache = Object.create(null);
-
-			// Cache bound methods to avoid creating new functions on each call
-			this.__boundCheckIfShouldShow = this.__checkIfShouldShow.bind(this);
-			this.__boundHandleReset = this.__handleReset.bind(this);
-
-			this.__init();
+			this.__bindField(this.__findField());
+			this.__checkIfShouldShow(false);
 		});
+	}
+
+	__bindField(field) {
+		const form = this.closest('form') || document.body;
+		const formChanged = form !== this.__$form;
+		// Keep same-form listeners stable when refresh runs inside reset dispatch.
+		if (formChanged) {
+			this.__removeObservers();
+		}
+		this.__$form = form;
+		this.__$field = field;
+		this.__$fields = field ? [field] : [];
+		this.__$wrapper = null;
+		this.__conditions = this.conditions ? this.conditions.split('||') : [];
+		this.__disabledClass = this.disabledClass || null;
+		this.__enabledClass = this.enabledClass || null;
+		this.__fieldCache = Object.create(null);
+		this.__needsSync = true;
+		this.__connectedReady = Boolean(field);
+		if (field) {
+			this.__determineWrapper();
+			this.__gatherSiblingFields();
+		}
+		if (formChanged) {
+			this.__addObservers();
+		}
 	}
 
 	disconnectedCallback() {
@@ -140,11 +196,17 @@ export class FormShowIfElement extends HTMLElement {
 			cancelAnimationFrame(this.__rafId);
 			this.__rafId = null;
 		}
-		if (
-			this.__$form &&
-			this.__boundCheckIfShouldShow &&
-			this.__boundHandleReset
-		) {
+		this.__removeObservers();
+		this.__$fields = [];
+		this.__$field = null;
+		this.__$form = null;
+		this.__$wrapper = null;
+		this.__fieldCache = Object.create(null);
+		this.__connectedReady = false;
+	}
+
+	__removeObservers() {
+		if (this.__$form) {
 			// Only remove reset listener if we're attached to an actual form
 			if (this.__$form.tagName === 'FORM') {
 				this.__$form.removeEventListener(
@@ -164,11 +226,6 @@ export class FormShowIfElement extends HTMLElement {
 				false,
 			);
 		}
-		this.__$fields = [];
-		this.__$field = null;
-		this.__$form = null;
-		this.__$wrapper = null;
-		this.__fieldCache = Object.create(null);
 	}
 
 	__addObservers() {
@@ -257,7 +314,7 @@ export class FormShowIfElement extends HTMLElement {
 	// Show / Hide Logic
 	__showField() {
 		// Early return if already shown
-		if (this.__is_shown === true) {
+		if (this.__is_shown === true && !this.__needsSync) {
 			return;
 		}
 		this.__is_shown = true;
@@ -273,7 +330,7 @@ export class FormShowIfElement extends HTMLElement {
 	}
 	__hideField() {
 		// Early return if already hidden
-		if (this.__is_shown === false) {
+		if (this.__is_shown === false && !this.__needsSync) {
 			return;
 		}
 		this.__is_shown = false;
@@ -288,8 +345,8 @@ export class FormShowIfElement extends HTMLElement {
 		});
 	}
 
-	__checkIfShouldShow() {
-		if (!this.__$form) {
+	__checkIfShouldShow(emitChanges = this.__connectedReady) {
+		if (!this.__$form || !this.__$field) {
 			return;
 		}
 		let should_show = false;
@@ -310,19 +367,22 @@ export class FormShowIfElement extends HTMLElement {
 			}
 		}
 
-		// Early returns in show/hide methods prevent redundant work
+		const previousIsShown = this.isShown;
 		if (should_show) {
 			this.__showField();
 		} else {
 			this.__hideField();
 		}
-	}
-
-	__init() {
-		this.__determineWrapper();
-		this.__gatherSiblingFields();
-		this.__addObservers();
-		this.__checkIfShouldShow();
+		this.__needsSync = false;
+		if (emitChanges && previousIsShown !== this.isShown) {
+			this.dispatchEvent(
+				new CustomEvent('form-show-if:change', {
+					detail: { isShown: this.isShown, previousIsShown },
+					bubbles: true,
+					composed: true,
+				}),
+			);
+		}
 	}
 
 	__getConditionField(name) {

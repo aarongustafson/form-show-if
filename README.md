@@ -93,7 +93,7 @@ You can also use the component directly from a CDN:
 These string properties reflect their attributes. Setting a property to `null`
 removes the attribute. Native `input`, `change`, and form `reset` events trigger
 reevaluation; changing `conditions` also reevaluates an initialized component.
-The component does not emit custom events.
+Logical changes also emit `form-show-if:change`, as described below.
 
 You can change `disabled-class` and `enabled-class` after initialization.
 The component removes the old token and applies the current state's token
@@ -122,6 +122,41 @@ Referenced controls are looked up in the nearest form, or the document body when
 there is no form. Missing names do not match; a later input/change can find newly
 added controls. Successful lookups are cached. If you replace a referenced node,
 reconnect the component or change its conditions to clear that cache.
+You can also call `refresh()` after replacing controls or changing values in
+script without dispatching a native event.
+
+### State and commands
+
+`isShown` is a read-only boolean: the last evaluated condition match. It starts
+as `false` before setup and retains its last value while disconnected. It describes
+logical availability, **not** computed CSS visibility or native validity. With a
+`disabled-class`, your styles still decide whether unavailable content is visible.
+
+Call `refresh()` on a connected component to rediscover its first eligible native
+field, same-name siblings, and containing form, clear cached controller references,
+and reevaluate synchronously. It returns `isShown`, not a validity result. An early
+call can complete pending initial setup. It throws a `DOMException` named
+`InvalidStateError` when disconnected, or `NotFoundError` without an eligible field.
+It preserves native field nodes and entered values.
+
+### Events
+
+`form-show-if:change` bubbles, crosses shadow boundaries, and cannot be canceled.
+Its detail is `{ isShown, previousIsShown }`, with two booleans and no field values
+or element references. Listeners run after `isShown`, native `disabled`, wrapper
+`hidden`, and state classes have been updated.
+
+Initial setup and reconnect are silent. Later actual changes from native input,
+change, reset, live `conditions` edits, or `refresh()` notify once per logical
+transition. Repeated evaluation and presentation-only class changes don't emit.
+
+```javascript
+const conditional = document.querySelector('form-show-if');
+conditional.addEventListener('form-show-if:change', (event) => {
+	console.log(event.detail.isShown);
+});
+const available = conditional.refresh();
+```
 
 ## Implementation notes
 

@@ -10,6 +10,8 @@ export default [
 			'coverage/**',
 			'playwright-report/**',
 			'test-results/**',
+			'test/types.ts',
+			'test/registration-types.ts',
 		],
 	},
 	{
