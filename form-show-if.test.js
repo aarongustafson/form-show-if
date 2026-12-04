@@ -182,6 +182,85 @@ describe('FormShowIfElement', () => {
 	});
 
 	describe('Attribute reactions', () => {
+		it('preserves authored hidden when class-controlled visibility is configured initially', async () => {
+			const form = createForm(`<input name="controller">
+				<form-show-if conditions="controller=yes" disabled-class="unavailable">
+					<div hidden><label>Details <input name="details"></label></div>
+				</form-show-if>`);
+			const host = form.querySelector('form-show-if');
+			const wrapper = host.querySelector('div');
+			await waitFor(() =>
+				expect(host.querySelector('input').disabled).toBe(true),
+			);
+			expect(wrapper.hidden).toBe(true);
+			const controller = form.querySelector('input');
+			controller.value = 'yes';
+			fireEvent.input(controller);
+			expect(host.querySelector('input').disabled).toBe(false);
+			expect(wrapper.hidden).toBe(true);
+		});
+
+		it.each([false, true])(
+			'cleans detached class changes before setup (change after reattach: %s)',
+			async (afterReattach) => {
+				const form = createForm(`
+				<input name="controller">
+				<form-show-if conditions="controller=yes" disabled-class="old-disabled" enabled-class="old-enabled">
+					<label>Details <input name="details" value="retained"></label>
+				</form-show-if>
+			`);
+				const host = form.querySelector('form-show-if');
+				await waitFor(() =>
+					expect(host.classList.contains('old-disabled')).toBe(true),
+				);
+				host.remove();
+				if (afterReattach) form.append(host);
+				host.disabledClass = 'new-disabled';
+				host.enabledClass = 'new-enabled';
+				if (!afterReattach) form.append(host);
+				await waitFor(() =>
+					expect(host.className).toBe('new-disabled'),
+				);
+				const controller = form.querySelector('input');
+				controller.value = 'yes';
+				fireEvent.input(controller);
+				expect(host.className).toBe('new-enabled');
+			},
+		);
+
+		it('migrates state classes and hidden in place when configuration changes', async () => {
+			const form = createForm(`
+				<input name="controller">
+				<form-show-if conditions="controller=yes">
+					<div class="authored"><label>Details <input name="details" value="retained"></label></div>
+				</form-show-if>
+			`);
+			const host = form.querySelector('form-show-if');
+			const wrapper = host.querySelector('div');
+			const field = host.querySelector('input');
+			await waitFor(() => expect(field.disabled).toBe(true));
+			expect(wrapper.hidden).toBe(true);
+			host.disabledClass = 'unavailable';
+			expect(wrapper.hidden).toBe(false);
+			host.disabledClass = 'inactive';
+			expect(wrapper.className).toBe('authored inactive');
+			host.enabledClass = 'active';
+			const controller = form.querySelector('[name=controller]');
+			controller.value = 'yes';
+			fireEvent.input(controller);
+			host.enabledClass = 'available';
+			expect(wrapper.className).toBe('authored available');
+			host.enabledClass = null;
+			expect(wrapper.className).toBe('authored');
+			controller.value = '';
+			fireEvent.input(controller);
+			host.disabledClass = null;
+			expect(wrapper.hidden).toBe(true);
+			expect(wrapper.className).toBe('authored');
+			expect(host.querySelector('input')).toBe(field);
+			expect(field.value).toBe('retained');
+		});
+
 		it('re-parses conditions when attribute changes', async () => {
 			const form = createForm(`
 				<input type="text" name="email">

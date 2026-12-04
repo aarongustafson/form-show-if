@@ -95,15 +95,13 @@ removes the attribute. Native `input`, `change`, and form `reset` events trigger
 reevaluation; changing `conditions` also reevaluates an initialized component.
 The component does not emit custom events.
 
-Set `disabled-class` and `enabled-class` in markup before initialization.
-Their properties reflect later attribute changes, but those changes do not
-fully migrate existing DOM state: adding `disabled-class` does not clear an
-existing `hidden` attribute, and changing or removing a class token does not
-remove previously applied tokens. A field can stay hidden or retain stale
-state styling after its conditions match. Reconnection alone does not clear
-those stale attributes or classes. Prefer configuring the class tokens before
-upgrade; if you change them later, explicitly reconcile the old classes and
-visibility while preserving entered values and focus.
+You can change `disabled-class` and `enabled-class` after initialization.
+The component removes the old token and applies the current state's token
+without replacing fields or clearing their values. Adding `disabled-class`
+clears component-applied `hidden` so your CSS controls visibility; removing it restores
+native hiding when unavailable. The fields remain disabled while unavailable,
+regardless of the classes. If class-controlled visibility is configured initially,
+an authored `hidden` attribute stays in place; remove it yourself when appropriate.
 
 Conditions support OR, not AND. Names and values cannot contain the `||` or `=`
 delimiters; there is no escaping syntax. Comparisons use current values, not the
