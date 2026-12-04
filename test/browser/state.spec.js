@@ -31,12 +31,12 @@ for (const initiallyShown of [false, true]) {
 	}
 }
 
-async function fixture(page, attributes = '') {
+async function fixture(page, attributes = '', wrapperAttributes = '') {
 	await page.goto('/demo/index.html');
 	await page.setContent(`<form>
 		<label>Controller <input name="controller"></label>
 		<form-show-if conditions="controller=yes" ${attributes}>
-			<div class="authored"><label>Details <input name="details" value="retained"></label></div>
+			<div class="authored" ${wrapperAttributes}><label>Details <input name="details" value="retained"></label></div>
 		</form-show-if>
 	</form>`);
 	await page.evaluate(async () => {
@@ -47,6 +47,17 @@ async function fixture(page, attributes = '') {
 	});
 	await expect(page.locator('[name=details]')).toBeDisabled();
 }
+
+test('initial class-controlled visibility preserves authored hidden', async ({
+	page,
+}) => {
+	await fixture(page, 'disabled-class="unavailable"', 'hidden');
+	const wrapper = page.locator('.authored');
+	await expect(wrapper).toBeHidden();
+	await page.locator('[name=controller]').fill('yes');
+	await expect(page.locator('[name=details]')).toBeEnabled();
+	await expect(wrapper).toBeHidden();
+});
 
 test('live classes replace stale tokens and native hiding without losing field state', async ({
 	page,

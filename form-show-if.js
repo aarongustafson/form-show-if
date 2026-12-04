@@ -26,6 +26,7 @@ export class FormShowIfElement extends HTMLElement {
 		this.__enabledClass = null;
 		this.__appliedClassWrapper = null;
 		this.__appliedClassTokens = [];
+		this.__nativeHiddenWrapper = null;
 		this.__boundCheckIfShouldShow = () => this.__checkIfShouldShow();
 		this.__boundHandleReset = this.__handleReset.bind(this);
 		this.__rafId = null;
@@ -314,7 +315,15 @@ export class FormShowIfElement extends HTMLElement {
 		this.__toggleEnabledClass();
 		this.__toggleDisabledClass();
 		if (this.__$wrapper) {
-			this.__$wrapper.hidden = !this.__disabledClass && !this.__is_shown;
+			if (!this.__disabledClass) {
+				this.__$wrapper.hidden = !this.__is_shown;
+				this.__nativeHiddenWrapper = this.__is_shown
+					? null
+					: this.__$wrapper;
+			} else if (this.__nativeHiddenWrapper === this.__$wrapper) {
+				this.__$wrapper.hidden = false;
+				this.__nativeHiddenWrapper = null;
+			}
 		}
 		this.__appliedClassWrapper = this.__$wrapper;
 		this.__appliedClassTokens = tokens;
@@ -328,9 +337,6 @@ export class FormShowIfElement extends HTMLElement {
 		}
 		this.__is_shown = true;
 		// Wrapper changes
-		if (!this.__disabledClass) {
-			this.__$wrapper.removeAttribute('hidden');
-		}
 		this.__toggleClasses();
 		// Enable field submission
 		this.__$fields.forEach(($field) => {
@@ -344,9 +350,6 @@ export class FormShowIfElement extends HTMLElement {
 		}
 		this.__is_shown = false;
 		// Wrapper changes
-		if (!this.__disabledClass && this.__$wrapper) {
-			this.__$wrapper.hidden = true;
-		}
 		this.__toggleClasses();
 		// Disable field submission
 		this.__$fields.forEach(($field) => {
