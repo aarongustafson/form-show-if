@@ -182,6 +182,39 @@ describe('FormShowIfElement', () => {
 	});
 
 	describe('Attribute reactions', () => {
+		it('migrates state classes and hidden in place when configuration changes', async () => {
+			const form = createForm(`
+				<input name="controller">
+				<form-show-if conditions="controller=yes">
+					<div class="authored"><label>Details <input name="details" value="retained"></label></div>
+				</form-show-if>
+			`);
+			const host = form.querySelector('form-show-if');
+			const wrapper = host.querySelector('div');
+			const field = host.querySelector('input');
+			await waitFor(() => expect(field.disabled).toBe(true));
+			expect(wrapper.hidden).toBe(true);
+			host.disabledClass = 'unavailable';
+			expect(wrapper.hidden).toBe(false);
+			host.disabledClass = 'inactive';
+			expect(wrapper.className).toBe('authored inactive');
+			host.enabledClass = 'active';
+			const controller = form.querySelector('[name=controller]');
+			controller.value = 'yes';
+			fireEvent.input(controller);
+			host.enabledClass = 'available';
+			expect(wrapper.className).toBe('authored available');
+			host.enabledClass = null;
+			expect(wrapper.className).toBe('authored');
+			controller.value = '';
+			fireEvent.input(controller);
+			host.disabledClass = null;
+			expect(wrapper.hidden).toBe(true);
+			expect(wrapper.className).toBe('authored');
+			expect(host.querySelector('input')).toBe(field);
+			expect(field.value).toBe('retained');
+		});
+
 		it('re-parses conditions when attribute changes', async () => {
 			const form = createForm(`
 				<input type="text" name="email">

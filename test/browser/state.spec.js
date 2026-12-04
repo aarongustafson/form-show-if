@@ -1,0 +1,70 @@
+import { test, expect } from '@playwright/test';
+
+async function fixture(page, attributes = '') {
+	await page.goto('/demo/index.html');
+	await page.setContent(`<form>
+		<label>Controller <input name="controller"></label>
+		<form-show-if conditions="controller=yes" ${attributes}>
+			<div class="authored"><label>Details <input name="details" value="retained"></label></div>
+		</form-show-if>
+	</form>`);
+	await page.evaluate(async () => {
+		const { defineFormShowIf } = await import(
+			new URL('/define.js', location.href).href
+		);
+		defineFormShowIf();
+	});
+	await expect(page.locator('[name=details]')).toBeDisabled();
+}
+
+test('live classes replace stale tokens and native hiding without losing field state', async ({
+	page,
+}) => {
+	await fixture(page);
+	const host = page.locator('form-show-if');
+	const wrapper = host.locator('.authored');
+	const field = host.locator('input');
+	await expect(wrapper).toBeHidden();
+	await host.evaluate((host) => {
+		window.originalField = host.querySelector('input');
+		host.disabledClass = 'unavailable';
+	});
+	await expect(wrapper).toBeVisible();
+	await expect(wrapper).toHaveClass('authored unavailable');
+	await expect(field).toBeDisabled();
+	expect(
+		await page
+			.locator('form')
+			.evaluate((form) => new FormData(form).has('details')),
+	).toBe(false);
+	await host.evaluate((host) => {
+		host.disabledClass = 'inactive';
+		host.enabledClass = 'active';
+	});
+	await expect(wrapper).toHaveClass('authored inactive');
+	await page.locator('[name=controller]').fill('yes');
+	await expect(field).toBeEnabled();
+	await expect(wrapper).toHaveClass('authored active');
+	await field.focus();
+	await host.evaluate((host) => {
+		host.enabledClass = 'available';
+		host.disabledClass = null;
+	});
+	await expect(wrapper).toHaveClass('authored available');
+	await expect(field).toBeFocused();
+	await expect(field).toHaveValue('retained');
+	expect(
+		await field.evaluate((field) => field === window.originalField),
+	).toBe(true);
+	await page.locator('[name=controller]').fill('');
+	await expect(wrapper).toBeHidden();
+	await expect(field).toBeDisabled();
+	await host.evaluate((host) => {
+		host.disabledClass = 'unavailable';
+	});
+	await expect(wrapper).toBeVisible();
+	await host.evaluate((host) => {
+		host.disabledClass = null;
+	});
+	await expect(wrapper).toBeHidden();
+});
