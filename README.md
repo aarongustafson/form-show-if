@@ -98,9 +98,10 @@ Logical changes also emit `form-show-if:change`, as described below.
 You can change `disabled-class` and `enabled-class` after initialization.
 The component removes the old token and applies the current state's token
 without replacing fields or clearing their values. Adding `disabled-class`
-clears native `hidden` so your CSS controls visibility; removing it restores
+clears component-applied `hidden` so your CSS controls visibility; removing it restores
 native hiding when unavailable. The fields remain disabled while unavailable,
-regardless of the classes.
+regardless of the classes. If class-controlled visibility is configured initially,
+an authored `hidden` attribute stays in place; remove it yourself when appropriate.
 
 Conditions support OR, not AND. Names and values cannot contain the `||` or `=`
 delimiters; there is no escaping syntax. Comparisons use current values, not the
