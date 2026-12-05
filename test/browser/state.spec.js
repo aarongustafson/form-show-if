@@ -1,5 +1,12 @@
 import { test, expect } from '@playwright/test';
 
+test('state fixtures work without loading the demo', async ({ page }) => {
+	await page.route('**/demo/**', (route) => route.abort('blockedbyclient'));
+	await fixture(page);
+	await page.locator('[name=controller]').fill('yes');
+	await expect(page.locator('[name=details]')).toBeEnabled();
+});
+
 test('refresh releases old native hiding when a new inner wrapper is introduced', async ({
 	page,
 }) => {
@@ -67,13 +74,18 @@ for (const initiallyShown of [false, true]) {
 }
 
 async function fixture(page, attributes = '', wrapperAttributes = '') {
-	await page.goto('/demo/index.html');
-	await page.setContent(`<form>
+	await page.route('**/state-fixture.html', (route) =>
+		route.fulfill({
+			contentType: 'text/html',
+			body: `<!doctype html><form>
 		<label>Controller <input name="controller"></label>
 		<form-show-if conditions="controller=yes" ${attributes}>
 			<div class="authored" ${wrapperAttributes}><label>Details <input name="details" value="retained"></label></div>
 		</form-show-if>
-	</form>`);
+	</form>`,
+		}),
+	);
+	await page.goto('/test/browser/state-fixture.html');
 	await page.evaluate(async () => {
 		const { defineFormShowIf } = await import(
 			new URL('/define.js', location.href).href
