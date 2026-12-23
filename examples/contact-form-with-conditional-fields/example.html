@@ -1,0 +1,40 @@
+<form action="#">
+	<label
+		>Name
+		<input type="text" name="name" required="" />
+	</label>
+
+	<fieldset>
+		<legend>How should we contact you?</legend>
+		<label
+			><input type="checkbox" name="contact[]" value="email" />
+			Email</label
+		>
+		<label
+			><input type="checkbox" name="contact[]" value="phone" />
+			Phone</label
+		>
+	</fieldset>
+
+	<form-show-if conditions="contact[]=email">
+		<label for="contact-email"
+			>Email address
+			<input type="email" name="contact-email" id="contact-email" />
+		</label>
+	</form-show-if>
+
+	<form-show-if conditions="contact[]=phone">
+		<label for="contact-phone"
+			>Phone number
+			<input type="tel" name="contact-phone" id="contact-phone" />
+		</label>
+	</form-show-if>
+
+	<label for="message"
+		>Message
+		<textarea name="message" id="message" required="" rows="4"></textarea>
+	</label>
+
+	<button type="submit">Send</button>
+	<button type="reset">Reset</button>
+</form>

@@ -1,0 +1,116 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/form-show-if",
+	"component": {
+		"package": "@aarongustafson/form-show-if",
+		"tagName": "form-show-if",
+		"registrationExport": "./define.js"
+	},
+	"publicFiles": [
+		"index.js",
+		"define.js",
+		"form-show-if.js",
+		"custom-elements.json"
+	],
+	"styles": ["styles.css", "class-styles.css"],
+	"pages": [
+		{
+			"output": "demo/index.html",
+			"title": "Show If Web Component Demo",
+			"eyebrow": "Web component / Examples",
+			"introduction": "index-introduction.html",
+			"notice": "index-notice.html",
+			"registration": "index/registration.html",
+			"sections": [
+				{
+					"id": "basic-conditional-show-hide",
+					"title": "Basic Conditional Show/Hide",
+					"description": "basic-conditional-show-hide.html",
+					"examples": [
+						"show-field-if-another-field-has-any-value.json"
+					]
+				},
+				{
+					"id": "or-logic",
+					"title": "OR Logic",
+					"description": "or-logic.html",
+					"examples": ["multiple-conditions-or.json"]
+				},
+				{
+					"id": "specific-value-matching",
+					"title": "Specific Value Matching",
+					"description": "specific-value-matching.html",
+					"examples": ["exact-value-match.json"]
+				},
+				{
+					"id": "radio-and-checkbox-integration",
+					"title": "Radio & Checkbox Integration",
+					"description": "radio-and-checkbox-integration.html",
+					"examples": [
+						"radio-other-pattern.json",
+						"checkbox-other-pattern.json"
+					]
+				},
+				{
+					"id": "custom-css-classes",
+					"title": "Custom CSS Classes",
+					"description": "custom-css-classes.html",
+					"examples": [
+						"class-style-guide.json",
+						"enabled-class.json",
+						"disabled-class.json",
+						"both-classes.json"
+					]
+				},
+				{
+					"id": "label-structure-variations",
+					"title": "Label Structure Variations",
+					"description": "label-structure-variations.html",
+					"examples": [
+						"sibling-label-input.json",
+						"label-with-nested-elements.json",
+						"label-wrapping-input.json"
+					]
+				},
+				{
+					"id": "complex-examples",
+					"title": "Complex Examples",
+					"description": "complex-examples.html",
+					"examples": ["multiple-fields-one-controller.json"]
+				},
+				{
+					"id": "real-world-example",
+					"title": "Real-World Example",
+					"description": "real-world-example.html",
+					"examples": ["contact-form-with-conditional-fields.json"]
+				}
+			]
+		},
+		{
+			"output": "demo/esm.html",
+			"title": "form-show-if via esm.sh",
+			"eyebrow": "Web component / esm",
+			"introduction": "esm-introduction.html",
+			"notice": "esm-notice.html",
+			"registration": "esm/registration.html",
+			"sections": [
+				{
+					"example": "manual-registration.json"
+				}
+			]
+		},
+		{
+			"output": "demo/unpkg.html",
+			"title": "form-show-if via unpkg",
+			"eyebrow": "Web component / unpkg",
+			"introduction": "unpkg-introduction.html",
+			"notice": "unpkg-notice.html",
+			"registration": "unpkg/registration.html",
+			"sections": [
+				{
+					"example": "automatic-registration.json"
+				}
+			]
+		}
+	]
+}

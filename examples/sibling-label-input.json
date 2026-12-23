@@ -1,0 +1,21 @@
+{
+	"id": "sibling-label-input",
+	"title": "Sibling Label & Input",
+	"description": "sibling-label-input/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Sibling Label & Input code 10",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "sibling-label-input/example.html"
+	},
+	"sources": [
+		{
+			"file": "sibling-label-input/example.html",
+			"language": "html",
+			"include": ["L2-L9"]
+		}
+	]
+}

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 	<head>
-		<meta charset="utf-8" />
+		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>form-show-if via esm.sh</title>
 		<link rel="stylesheet" href="./demo-shell.css" />
@@ -12,10 +12,14 @@
 		<header>
 			<p class="eyebrow">Web component / esm</p>
 			<h1>&lt;form-show-if&gt;</h1>
-			<p class="lede">
+			<div class="lede">
 				Import the class, then register it. See the
-				<a href="../">README</a> for the API.
-			</p>
+				<a
+					href="https://github.com/aarongustafson/form-show-if/blob/main/README.md"
+					>README</a
+				>
+				for the API.
+			</div>
 			<nav aria-label="Component resources">
 				<a
 					href="https://github.com/aarongustafson/form-show-if/blob/main/README.md"
@@ -63,12 +67,11 @@
 				id="microlighter-status"
 				class="enhancement-status"
 				role="status"
+				hidden
 				data-loading-message="Loading optional code highlighting and Copy controls."
 				data-failure-message="MicroLighter could not load. Code remains readable and selectable; the component loads independently."
 				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load. The component loads independently."
-				hidden
 			></p>
-
 			<p class="note">
 				Select Email to reveal the dependent field. Focus stays on the
 				select. Without JavaScript or if the CDN import fails, the
@@ -76,8 +79,10 @@
 				import URL if enhancement fails; entered values remain in the
 				native fields.
 			</p>
+
 			<section class="demo-section" id="manual-registration">
 				<h2>Manual registration</h2>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -88,25 +93,27 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Manual registration code 1"
 								tabindex="0"
-							><code>  &lt;label for="contact-method"&gt;Preferred contact method&lt;/label&gt;
-  &lt;select id="contact-method" name="contact-method"&gt;
-    &lt;option value=""&gt;Select one&lt;/option&gt;
-    &lt;option value="email"&gt;Email&lt;/option&gt;
-    &lt;option value="phone"&gt;Phone&lt;/option&gt;
-  &lt;/select&gt;
-  <mark>&lt;form-show-if conditions="contact-method=email"&gt;</mark>
-    &lt;label for="email"&gt;Email address&lt;/label&gt;
-    &lt;input type="email" id="email" name="email" /&gt;
-  <mark>&lt;/form-show-if&gt;</mark>
-&lt;script type="module"&gt;
-  <mark>import { FormShowIfElement } from
-    'https://esm.sh/@aarongustafson/form-show-if@3.3.0/form-show-if.js?bundle&amp;target=es2022';</mark>
-  <mark>if (!customElements.get('form-show-if')) {
+								aria-label="Manual registration code 1"
+								data-language="html"
+							><code><mark>&lt;script type=&quot;module&quot;&gt;
+  import { FormShowIfElement } from 'https://esm.sh/@aarongustafson/form-show-if@3.3.0/form-show-if.js?bundle&amp;target=es2022';
+
+  if (!customElements.get('form-show-if')) {
     customElements.define('form-show-if', FormShowIfElement);
-  }</mark>
-&lt;/script&gt;</code></pre>
+  }
+&lt;/script&gt;</mark>
+
+&lt;label for=&quot;contact-method&quot;&gt;Preferred contact method&lt;/label&gt;
+&lt;select id=&quot;contact-method&quot; name=&quot;contact-method&quot;&gt;
+  &lt;option value=&quot;&quot;&gt;Select one&lt;/option&gt;
+  &lt;option value=&quot;email&quot;&gt;Email&lt;/option&gt;
+  &lt;option value=&quot;phone&quot;&gt;Phone&lt;/option&gt;
+&lt;/select&gt;
+<mark>&lt;form-show-if conditions=&quot;contact-method=email&quot;&gt;</mark>
+  &lt;label for=&quot;email&quot;&gt;Email address&lt;/label&gt;
+  &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; /&gt;
+<mark>&lt;/form-show-if&gt;</mark></code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div class="demo" data-demo-label="Live example">
@@ -135,18 +142,24 @@
 					</tabbed-interface>
 				</div>
 			</section>
+			<section class="api-reference">
+				<h2>API Reference</h2>
+				<p>
+					For complete documentation of attributes, behavior, and
+					browser support, see the
+					<a
+						href="https://github.com/aarongustafson/form-show-if/blob/main/README.md"
+						>README</a
+					>.
+				</p>
+			</section>
 		</main>
 		<footer>
 			<p>
-				Made with &#10084;&#65039; by
+				Made with ❤️ by
 				<a href="https://github.com/aarongustafson">Aaron Gustafson</a>.
-				View the source on
-				<a href="https://github.com/aarongustafson/form-show-if"
-					>GitHub</a
-				>.
 			</p>
 		</footer>
-
 		<script type="module">
 			import { FormShowIfElement } from 'https://esm.sh/@aarongustafson/form-show-if@3.3.0/form-show-if.js?bundle&target=es2022';
 
@@ -154,6 +167,7 @@
 				customElements.define('form-show-if', FormShowIfElement);
 			}
 		</script>
+
 		<script type="module" src="./code-examples.js"></script>
 	</body>
 </html>

@@ -1,0 +1,21 @@
+{
+	"id": "exact-value-match",
+	"title": "Exact Value Match",
+	"description": "exact-value-match/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Exact Value Match code 3",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "exact-value-match/example.html"
+	},
+	"sources": [
+		{
+			"file": "exact-value-match/example.html",
+			"language": "html",
+			"include": ["L2-L10", "L12-L13"]
+		}
+	]
+}

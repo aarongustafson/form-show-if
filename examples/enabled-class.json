@@ -1,0 +1,21 @@
+{
+	"id": "enabled-class",
+	"title": "Enabled Class",
+	"description": "enabled-class/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Enabled Class code 7",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "enabled-class/example.html"
+	},
+	"sources": [
+		{
+			"file": "enabled-class/example.html",
+			"language": "html",
+			"include": ["L2-L16"]
+		}
+	]
+}

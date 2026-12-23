@@ -1,0 +1,21 @@
+{
+	"id": "checkbox-other-pattern",
+	"title": "Checkbox \"Other\" Pattern",
+	"description": "checkbox-other-pattern/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Checkbox \"Other\" Pattern code 5",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "checkbox-other-pattern/example.html"
+	},
+	"sources": [
+		{
+			"file": "checkbox-other-pattern/example.html",
+			"language": "html",
+			"include": ["L2-L24"]
+		}
+	]
+}

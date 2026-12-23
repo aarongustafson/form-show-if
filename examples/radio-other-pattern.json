@@ -1,0 +1,21 @@
+{
+	"id": "radio-other-pattern",
+	"title": "Radio \"Other\" Pattern",
+	"description": "radio-other-pattern/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Radio \"Other\" Pattern code 4",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "radio-other-pattern/example.html"
+	},
+	"sources": [
+		{
+			"file": "radio-other-pattern/example.html",
+			"language": "html",
+			"include": ["L2-L17"]
+		}
+	]
+}

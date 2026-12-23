@@ -1,0 +1,21 @@
+{
+	"id": "contact-form-with-conditional-fields",
+	"title": "Contact Form with Conditional Fields",
+	"description": "contact-form-with-conditional-fields/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Contact Form with Conditional Fields code 14",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "contact-form-with-conditional-fields/example.html"
+	},
+	"sources": [
+		{
+			"file": "contact-form-with-conditional-fields/example.html",
+			"language": "html",
+			"include": ["L7-L31"]
+		}
+	]
+}

@@ -1,5 +1,17 @@
 # Contributing
 
+## Editing examples
+
+Start with [the example authoring guide](examples/README.md) and
+[the shared demo guide](demo/README.md). Edit the authored files in `examples/`,
+then run `npm run examples:build`. The demo pages, demo stylesheet, and published
+`examples/catalog.json` are generated from those inputs.
+
+Run `npm run examples:check` to check for stale outputs and `npm run pages:build`
+to stage the public site in `_site/`. The catalog supplies inline examples to
+Storybook without changing their native form ownership. The two CDN examples
+remain standalone so they can demonstrate their own registration.
+
 <!-- native-attribute-guidance:start f993ea9cba69b3bd285b0896205c9c6c41228cca -->
 
 ## Native attribute provenance

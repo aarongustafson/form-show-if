@@ -1,0 +1,25 @@
+<form action="#">
+	<label
+		>Email address
+		<input type="email" name="email6" />
+	</label>
+	<form-show-if
+		conditions="email6=*"
+		enabled-class="enabled"
+		disabled-class="disabled"
+	>
+		<label for="notes"
+			>Notes
+			<textarea
+				name="notes"
+				id="notes"
+				rows="3"
+				aria-describedby="notes-state"
+			></textarea>
+		</label>
+		<small id="notes-state">
+			<span class="state-on">Available</span>
+			<span class="state-off">Unavailable: enter an email above</span>
+		</small>
+	</form-show-if>
+</form>

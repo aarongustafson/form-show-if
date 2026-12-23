@@ -1,0 +1,25 @@
+<form action="#">
+	<fieldset>
+		<legend>Choose options</legend>
+		<label
+			><input type="checkbox" name="checkbox[]" value="1" /> Option
+			1</label
+		>
+		<label
+			><input type="checkbox" name="checkbox[]" value="2" /> Option
+			2</label
+		>
+		<div class="other-checkbox">
+			<label
+				><input type="checkbox" name="checkbox[]" value="other" />
+				Other</label
+			>
+			<form-show-if conditions="checkbox[]=other">
+				<label class="dependent"
+					><span class="visibly-hidden">Other value</span>
+					<input name="checkbox-other" />
+				</label>
+			</form-show-if>
+		</div>
+	</fieldset>
+</form>

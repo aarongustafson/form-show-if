@@ -3,4 +3,5 @@ node_modules
 coverage/
 playwright-report/
 test-results/
+_site/
 .DS_Store

@@ -1,0 +1,20 @@
+{
+	"id": "class-style-guide",
+	"title": "Style availability without relying on color",
+	"description": "class-style-guide/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Custom CSS Classes code 6",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "class-style-guide/example.html"
+	},
+	"sources": [
+		{
+			"file": "class-styles.css",
+			"language": "css"
+		}
+	]
+}
