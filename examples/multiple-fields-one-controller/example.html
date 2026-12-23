@@ -1,0 +1,26 @@
+<form action="#">
+	<label for="feature-type"
+		>Feature type
+		<select name="feature-type" id="feature-type">
+			<option value="">Select...</option>
+			<option value="basic">Basic</option>
+			<option value="advanced">Advanced</option>
+		</select>
+	</label>
+
+	<form-show-if conditions="feature-type=*">
+		<label for="feature-summary"
+			>Feature summary
+			<input name="feature-summary" id="feature-summary" />
+			<small>Shown when a feature type is selected</small>
+		</label>
+	</form-show-if>
+
+	<form-show-if conditions="feature-type=advanced">
+		<label for="config"
+			>Advanced configuration
+			<textarea name="config" id="config" rows="3"></textarea>
+			<small>Shown when "Advanced" is selected</small>
+		</label>
+	</form-show-if>
+</form>

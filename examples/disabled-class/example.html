@@ -1,0 +1,20 @@
+<form action="#">
+	<label
+		>Email address
+		<input type="email" name="email5" />
+	</label>
+	<form-show-if conditions="email5=*" disabled-class="disabled">
+		<label for="department"
+			>Department
+			<input
+				name="department"
+				id="department"
+				aria-describedby="department-state"
+			/>
+		</label>
+		<small id="department-state">
+			<span class="state-on">Available</span>
+			<span class="state-off">Unavailable: enter an email above</span>
+		</small>
+	</form-show-if>
+</form>

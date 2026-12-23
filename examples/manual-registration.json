@@ -1,0 +1,26 @@
+{
+	"id": "manual-registration",
+	"title": "Manual registration",
+	"description": "manual-registration/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Manual registration code 1",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "manual-registration/example.html"
+	},
+	"storybook": false,
+	"sources": [
+		{
+			"file": "esm/registration.html",
+			"language": "html"
+		},
+		{
+			"file": "manual-registration/example.html",
+			"language": "html",
+			"include": ["L2-L11"]
+		}
+	]
+}

@@ -1,0 +1,21 @@
+{
+	"id": "multiple-conditions-or",
+	"title": "Multiple Conditions (OR)",
+	"description": "multiple-conditions-or/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Multiple Conditions (OR) code 2",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "multiple-conditions-or/example.html"
+	},
+	"sources": [
+		{
+			"file": "multiple-conditions-or/example.html",
+			"language": "html",
+			"include": ["L2-L20", "L22-L23"]
+		}
+	]
+}

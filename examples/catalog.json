@@ -1,0 +1,424 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/form-show-if",
+	"component": {
+		"package": "@aarongustafson/form-show-if",
+		"tagName": "form-show-if",
+		"registrationExport": "./define.js",
+		"version": "3.3.0"
+	},
+	"styles": ":where(.demo, .component-story) fieldset,\n:where(.demo, .component-story) form-show-if:not([hidden]) {\n\tmin-inline-size: 0;\n}\n\n:where(.demo, .component-story) form-show-if:not([hidden]) {\n\tdisplay: block;\n}\n\n.component-story .visibly-hidden {\n\tposition: absolute;\n\tinline-size: 1px;\n\tblock-size: 1px;\n\toverflow: hidden;\n\tclip-path: inset(50%);\n\twhite-space: nowrap;\n}\n\n@media (max-width: 600px) {\n\t:where(.demo, .component-story) button[type='submit'],\n\t:where(.demo, .component-story) button[type='reset'] {\n\t\tmax-inline-size: 100%;\n\t\tpadding: 0.5rem 1rem;\n\t}\n\n\t:where(.demo, .component-story) .other-radio,\n\t:where(.demo, .component-story) .other-checkbox {\n\t\tflex-wrap: wrap;\n\t}\n\n\t:where(.demo, .component-story) .other-radio form-show-if,\n\t:where(.demo, .component-story) .other-checkbox form-show-if {\n\t\tflex-basis: 100%;\n\t}\n}\n\nform-show-if.enabled label,\nform-show-if[disabled-class='disabled'] label,\nform-show-if.disabled label {\n\toutline: 2px solid currentColor;\n\toutline-offset: 0.25rem;\n\tbackground: Canvas;\n\tcolor: CanvasText;\n\tborder-inline-start: 0.25rem solid #17652e;\n\tpadding: 0.75rem;\n}\n\nform-show-if.disabled label {\n\toutline-style: dashed;\n\tborder-inline-start-color: #982b39;\n}\n\nform-show-if .state-off,\nform-show-if.disabled .state-on {\n\tdisplay: none;\n}\n\nform-show-if.disabled .state-off {\n\tdisplay: inline;\n}\n",
+	"publicFiles": [
+		"index.js",
+		"define.js",
+		"form-show-if.js",
+		"custom-elements.json"
+	],
+	"examples": [
+		{
+			"id": "show-field-if-another-field-has-any-value",
+			"title": "Show Field if Another Field Has Any Value",
+			"description": "<p>\n\tUsing <code>conditions=\"email=*\"</code> shows the field when the email field\n\tcontains any value.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Show Field if Another Field Has Any Value code 1",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "show-field-if-another-field-has-any-value/example.html"
+			},
+			"sources": [
+				{
+					"file": "index/registration.html",
+					"language": "html",
+					"code": "<script src=\"../define.js\" type=\"module\"></script>",
+					"marked": "<mark>&lt;script src=&quot;../define.js&quot; type=&quot;module&quot;&gt;&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "show-field-if-another-field-has-any-value/example.html",
+					"language": "html",
+					"code": "<label\n  >Email address\n  <input type=\"email\" name=\"email\" />\n</label>\n\n<form-show-if conditions=\"email=*\">\n  <label for=\"phone\"\n    >Phone number\n    <input name=\"phone\" id=\"phone\" type=\"tel\" />\n  </label>\n</form-show-if>",
+					"marked": "&lt;label\n  &gt;Email address\n  &lt;input type=&quot;email&quot; name=&quot;email&quot; /&gt;\n&lt;/label&gt;\n\n<mark>&lt;form-show-if conditions=&quot;email=*&quot;&gt;</mark>\n  &lt;label for=&quot;phone&quot;\n    &gt;Phone number\n    &lt;input name=&quot;phone&quot; id=&quot;phone&quot; type=&quot;tel&quot; /&gt;\n  &lt;/label&gt;\n<mark>&lt;/form-show-if&gt;</mark>"
+				}
+			],
+			"html": "<form action=\"#\">\n\t<label\n\t\t>Email address\n\t\t<input type=\"email\" name=\"email\" />\n\t</label>\n\n\t<form-show-if conditions=\"email=*\">\n\t\t<label for=\"phone\"\n\t\t\t>Phone number\n\t\t\t<input name=\"phone\" id=\"phone\" type=\"tel\" />\n\t\t\t<small>This field appears when the email field is filled out</small>\n\t\t</label>\n\t</form-show-if>\n</form>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "multiple-conditions-or",
+			"title": "Multiple Conditions (OR)",
+			"description": "<p>\n\tUsing <code>conditions=\"email2=*||choose=3\"</code> shows the field when\n\teither the email field has a value OR the select has \"Option 3\" chosen.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Multiple Conditions (OR) code 2",
+				"live": "Live example"
+			},
+			"live": { "html": "multiple-conditions-or/example.html" },
+			"sources": [
+				{
+					"file": "multiple-conditions-or/example.html",
+					"language": "html",
+					"code": "<label\n  >Email address\n  <input type=\"email\" name=\"email2\" />\n</label>\n\n<label for=\"choose\"\n  >Choose an option\n  <select name=\"choose\" id=\"choose\">\n    <option value=\"\">Select...</option>\n    <option value=\"1\">Option 1</option>\n    <option value=\"2\">Option 2</option>\n    <option value=\"3\">Option 3</option>\n  </select>\n</label>\n\n<form-show-if conditions=\"email2=*||choose=3\">\n  <label for=\"details\"\n    >Details\n    <input name=\"details\" id=\"details\" />\n  </label>\n</form-show-if>",
+					"marked": "&lt;label\n  &gt;Email address\n  &lt;input type=&quot;email&quot; name=&quot;email2&quot; /&gt;\n&lt;/label&gt;\n\n&lt;label for=&quot;choose&quot;\n  &gt;Choose an option\n  &lt;select name=&quot;choose&quot; id=&quot;choose&quot;&gt;\n    &lt;option value=&quot;&quot;&gt;Select...&lt;/option&gt;\n    &lt;option value=&quot;1&quot;&gt;Option 1&lt;/option&gt;\n    &lt;option value=&quot;2&quot;&gt;Option 2&lt;/option&gt;\n    &lt;option value=&quot;3&quot;&gt;Option 3&lt;/option&gt;\n  &lt;/select&gt;\n&lt;/label&gt;\n\n<mark>&lt;form-show-if conditions=&quot;email2=*||choose=3&quot;&gt;</mark>\n  &lt;label for=&quot;details&quot;\n    &gt;Details\n    &lt;input name=&quot;details&quot; id=&quot;details&quot; /&gt;\n  &lt;/label&gt;\n<mark>&lt;/form-show-if&gt;</mark>"
+				}
+			],
+			"html": "<form action=\"#\">\n\t<label\n\t\t>Email address\n\t\t<input type=\"email\" name=\"email2\" />\n\t</label>\n\n\t<label for=\"choose\"\n\t\t>Choose an option\n\t\t<select name=\"choose\" id=\"choose\">\n\t\t\t<option value=\"\">Select...</option>\n\t\t\t<option value=\"1\">Option 1</option>\n\t\t\t<option value=\"2\">Option 2</option>\n\t\t\t<option value=\"3\">Option 3</option>\n\t\t</select>\n\t</label>\n\n\t<form-show-if conditions=\"email2=*||choose=3\">\n\t\t<label for=\"details\"\n\t\t\t>Details\n\t\t\t<input name=\"details\" id=\"details\" />\n\t\t\t<small>Shown if email has a value OR Option 3 is selected</small>\n\t\t</label>\n\t</form-show-if>\n</form>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "exact-value-match",
+			"title": "Exact Value Match",
+			"description": "<p>\n\tUsing <code>conditions=\"email3=foo@bar.tld\"</code> shows the field only when\n\tthe email field contains that exact value.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Exact Value Match code 3",
+				"live": "Live example"
+			},
+			"live": { "html": "exact-value-match/example.html" },
+			"sources": [
+				{
+					"file": "exact-value-match/example.html",
+					"language": "html",
+					"code": "<label\n  >Email address\n  <input type=\"email\" name=\"email3\" />\n</label>\n\n<form-show-if conditions=\"email3=foo@bar.tld\">\n  <label for=\"secret\"\n    >Secret code\n    <input name=\"secret\" id=\"secret\" />\n  </label>\n</form-show-if>",
+					"marked": "&lt;label\n  &gt;Email address\n  &lt;input type=&quot;email&quot; name=&quot;email3&quot; /&gt;\n&lt;/label&gt;\n\n<mark>&lt;form-show-if conditions=&quot;email3=foo@bar.tld&quot;&gt;</mark>\n  &lt;label for=&quot;secret&quot;\n    &gt;Secret code\n    &lt;input name=&quot;secret&quot; id=&quot;secret&quot; /&gt;\n  &lt;/label&gt;\n<mark>&lt;/form-show-if&gt;</mark>"
+				}
+			],
+			"html": "<form action=\"#\">\n\t<label\n\t\t>Email address\n\t\t<input type=\"email\" name=\"email3\" />\n\t</label>\n\n\t<form-show-if conditions=\"email3=foo@bar.tld\">\n\t\t<label for=\"secret\"\n\t\t\t>Secret code\n\t\t\t<input name=\"secret\" id=\"secret\" />\n\t\t\t<small>Try entering \"foo@bar.tld\" as the email address</small>\n\t\t</label>\n\t</form-show-if>\n</form>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "radio-other-pattern",
+			"title": "Radio \"Other\" Pattern",
+			"description": "<p>When a user selects \"Other\", a text field appears for them to specify.</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Radio \"Other\" Pattern code 4",
+				"live": "Live example"
+			},
+			"live": { "html": "radio-other-pattern/example.html" },
+			"sources": [
+				{
+					"file": "radio-other-pattern/example.html",
+					"language": "html",
+					"code": "<fieldset>\n  <legend>Choose an option</legend>\n  <label><input type=\"radio\" name=\"radio\" value=\"1\" /> Option 1</label>\n  <label><input type=\"radio\" name=\"radio\" value=\"2\" /> Option 2</label>\n  <div class=\"other-radio\">\n    <label\n      ><input type=\"radio\" name=\"radio\" value=\"other\" /> Other</label\n    >\n    <form-show-if conditions=\"radio=other\">\n      <label class=\"dependent\"\n        ><span class=\"visibly-hidden\">Other value</span>\n        <input name=\"radio-other\" />\n      </label>\n    </form-show-if>\n  </div>\n</fieldset>",
+					"marked": "&lt;fieldset&gt;\n  &lt;legend&gt;Choose an option&lt;/legend&gt;\n  &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;radio&quot; value=&quot;1&quot; /&gt; Option 1&lt;/label&gt;\n  &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;radio&quot; value=&quot;2&quot; /&gt; Option 2&lt;/label&gt;\n  &lt;div class=&quot;other-radio&quot;&gt;\n    &lt;label\n      &gt;&lt;input type=&quot;radio&quot; name=&quot;radio&quot; value=&quot;other&quot; /&gt; Other&lt;/label\n    &gt;\n    <mark>&lt;form-show-if conditions=&quot;radio=other&quot;&gt;</mark>\n      &lt;label class=&quot;dependent&quot;\n        &gt;&lt;span class=&quot;visibly-hidden&quot;&gt;Other value&lt;/span&gt;\n        &lt;input name=&quot;radio-other&quot; /&gt;\n      &lt;/label&gt;\n    <mark>&lt;/form-show-if&gt;</mark>\n  &lt;/div&gt;\n&lt;/fieldset&gt;"
+				}
+			],
+			"html": "<form action=\"#\">\n\t<fieldset>\n\t\t<legend>Choose an option</legend>\n\t\t<label><input type=\"radio\" name=\"radio\" value=\"1\" /> Option 1</label>\n\t\t<label><input type=\"radio\" name=\"radio\" value=\"2\" /> Option 2</label>\n\t\t<div class=\"other-radio\">\n\t\t\t<label\n\t\t\t\t><input type=\"radio\" name=\"radio\" value=\"other\" /> Other</label\n\t\t\t>\n\t\t\t<form-show-if conditions=\"radio=other\">\n\t\t\t\t<label class=\"dependent\"\n\t\t\t\t\t><span class=\"visibly-hidden\">Other value</span>\n\t\t\t\t\t<input name=\"radio-other\" />\n\t\t\t\t</label>\n\t\t\t</form-show-if>\n\t\t</div>\n\t</fieldset>\n</form>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "checkbox-other-pattern",
+			"title": "Checkbox \"Other\" Pattern",
+			"description": "<p>\n\tSimilar to radio, but works with checkbox arrays using\n\t<code>checkbox[]=other</code> syntax.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Checkbox \"Other\" Pattern code 5",
+				"live": "Live example"
+			},
+			"live": { "html": "checkbox-other-pattern/example.html" },
+			"sources": [
+				{
+					"file": "checkbox-other-pattern/example.html",
+					"language": "html",
+					"code": "<fieldset>\n  <legend>Choose options</legend>\n  <label\n    ><input type=\"checkbox\" name=\"checkbox[]\" value=\"1\" /> Option\n    1</label\n  >\n  <label\n    ><input type=\"checkbox\" name=\"checkbox[]\" value=\"2\" /> Option\n    2</label\n  >\n  <div class=\"other-checkbox\">\n    <label\n      ><input type=\"checkbox\" name=\"checkbox[]\" value=\"other\" />\n      Other</label\n    >\n    <form-show-if conditions=\"checkbox[]=other\">\n      <label class=\"dependent\"\n        ><span class=\"visibly-hidden\">Other value</span>\n        <input name=\"checkbox-other\" />\n      </label>\n    </form-show-if>\n  </div>\n</fieldset>",
+					"marked": "&lt;fieldset&gt;\n  &lt;legend&gt;Choose options&lt;/legend&gt;\n  &lt;label\n    &gt;&lt;input type=&quot;checkbox&quot; name=&quot;checkbox[]&quot; value=&quot;1&quot; /&gt; Option\n    1&lt;/label\n  &gt;\n  &lt;label\n    &gt;&lt;input type=&quot;checkbox&quot; name=&quot;checkbox[]&quot; value=&quot;2&quot; /&gt; Option\n    2&lt;/label\n  &gt;\n  &lt;div class=&quot;other-checkbox&quot;&gt;\n    &lt;label\n      &gt;&lt;input type=&quot;checkbox&quot; name=&quot;checkbox[]&quot; value=&quot;other&quot; /&gt;\n      Other&lt;/label\n    &gt;\n    <mark>&lt;form-show-if conditions=&quot;checkbox[]=other&quot;&gt;</mark>\n      &lt;label class=&quot;dependent&quot;\n        &gt;&lt;span class=&quot;visibly-hidden&quot;&gt;Other value&lt;/span&gt;\n        &lt;input name=&quot;checkbox-other&quot; /&gt;\n      &lt;/label&gt;\n    <mark>&lt;/form-show-if&gt;</mark>\n  &lt;/div&gt;\n&lt;/fieldset&gt;"
+				}
+			],
+			"html": "<form action=\"#\">\n\t<fieldset>\n\t\t<legend>Choose options</legend>\n\t\t<label\n\t\t\t><input type=\"checkbox\" name=\"checkbox[]\" value=\"1\" /> Option\n\t\t\t1</label\n\t\t>\n\t\t<label\n\t\t\t><input type=\"checkbox\" name=\"checkbox[]\" value=\"2\" /> Option\n\t\t\t2</label\n\t\t>\n\t\t<div class=\"other-checkbox\">\n\t\t\t<label\n\t\t\t\t><input type=\"checkbox\" name=\"checkbox[]\" value=\"other\" />\n\t\t\t\tOther</label\n\t\t\t>\n\t\t\t<form-show-if conditions=\"checkbox[]=other\">\n\t\t\t\t<label class=\"dependent\"\n\t\t\t\t\t><span class=\"visibly-hidden\">Other value</span>\n\t\t\t\t\t<input name=\"checkbox-other\" />\n\t\t\t\t</label>\n\t\t\t</form-show-if>\n\t\t</div>\n\t</fieldset>\n</form>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "class-style-guide",
+			"title": "Style availability without relying on color",
+			"description": "<p>\n\tUse <code>enabled-class</code> to style available fields. Providing\n\t<code>disabled-class</code> replaces native hiding with a class; unless your\n\tCSS hides it, the unavailable field stays visible but disabled and is\n\texcluded from submission.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Custom CSS Classes code 6",
+				"live": "Live example"
+			},
+			"live": { "html": "class-style-guide/example.html" },
+			"sources": [
+				{
+					"file": "class-styles.css",
+					"language": "css",
+					"code": "form-show-if.enabled label,\nform-show-if[disabled-class='disabled'] label,\nform-show-if.disabled label {\n  outline: 2px solid currentColor;\n  outline-offset: 0.25rem;\n  background: Canvas;\n  color: CanvasText;\n  border-inline-start: 0.25rem solid #17652e;\n  padding: 0.75rem;\n}\n\nform-show-if.disabled label {\n  outline-style: dashed;\n  border-inline-start-color: #982b39;\n}\n\nform-show-if .state-off,\nform-show-if.disabled .state-on {\n  display: none;\n}\n\nform-show-if.disabled .state-off {\n  display: inline;\n}",
+					"marked": "<mark>form-show-if.enabled label,\nform-show-if[disabled-class='disabled'] label,\nform-show-if.disabled label {\n  outline: 2px solid currentColor;\n  outline-offset: 0.25rem;\n  background: Canvas;\n  color: CanvasText;\n  border-inline-start: 0.25rem solid #17652e;\n  padding: 0.75rem;\n}\n\nform-show-if.disabled label {\n  outline-style: dashed;\n  border-inline-start-color: #982b39;\n}\n\nform-show-if .state-off,\nform-show-if.disabled .state-on {\n  display: none;\n}\n\nform-show-if.disabled .state-off {\n  display: inline;\n}</mark>"
+				}
+			],
+			"html": "<p>\n\tAvailable fields use a solid outline. Unavailable fields use a dashed\n\toutline and native disabled behavior. The fields below have authored status\n\tdescriptions, which you can translate or replace. This CSS does not generate\n\tlabels or messages.\n</p>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "enabled-class",
+			"title": "Enabled Class",
+			"description": "<p>\n\tThe <code>enabled-class</code> attribute adds a CSS class when the field\n\tshould be visible, like <code>enabled-class=\"enabled\"</code>.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Enabled Class code 7",
+				"live": "Live example"
+			},
+			"live": { "html": "enabled-class/example.html" },
+			"sources": [
+				{
+					"file": "enabled-class/example.html",
+					"language": "html",
+					"code": "<label\n  >Email address\n  <input type=\"email\" name=\"email4\" />\n</label>\n<form-show-if conditions=\"email4=*\" enabled-class=\"enabled\">\n  <label for=\"company\"\n    >Company\n    <input\n      name=\"company\"\n      id=\"company\"\n      aria-describedby=\"company-state\"\n    />\n  </label>\n  <small id=\"company-state\" class=\"state-on\">Available</small>\n</form-show-if>",
+					"marked": "&lt;label\n  &gt;Email address\n  &lt;input type=&quot;email&quot; name=&quot;email4&quot; /&gt;\n&lt;/label&gt;\n<mark>&lt;form-show-if conditions=&quot;email4=*&quot; enabled-class=&quot;enabled&quot;&gt;</mark>\n  &lt;label for=&quot;company&quot;\n    &gt;Company\n    &lt;input\n      name=&quot;company&quot;\n      id=&quot;company&quot;\n      aria-describedby=&quot;company-state&quot;\n    /&gt;\n  &lt;/label&gt;\n  &lt;small id=&quot;company-state&quot; class=&quot;state-on&quot;&gt;Available&lt;/small&gt;\n<mark>&lt;/form-show-if&gt;</mark>"
+				}
+			],
+			"html": "<form action=\"#\">\n\t<label\n\t\t>Email address\n\t\t<input type=\"email\" name=\"email4\" />\n\t</label>\n\t<form-show-if conditions=\"email4=*\" enabled-class=\"enabled\">\n\t\t<label for=\"company\"\n\t\t\t>Company\n\t\t\t<input\n\t\t\t\tname=\"company\"\n\t\t\t\tid=\"company\"\n\t\t\t\taria-describedby=\"company-state\"\n\t\t\t/>\n\t\t</label>\n\t\t<small id=\"company-state\" class=\"state-on\">Available</small>\n\t</form-show-if>\n</form>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "disabled-class",
+			"title": "Disabled Class",
+			"description": "<p>\n\tThe <code>disabled-class</code> attribute adds a CSS class when conditions\n\tdo not match, like <code>disabled-class=\"disabled\"</code>.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Disabled Class code 8",
+				"live": "Live example"
+			},
+			"live": { "html": "disabled-class/example.html" },
+			"sources": [
+				{
+					"file": "disabled-class/example.html",
+					"language": "html",
+					"code": "<label\n  >Email address\n  <input type=\"email\" name=\"email5\" />\n</label>\n<form-show-if conditions=\"email5=*\" disabled-class=\"disabled\">\n  <label for=\"department\"\n    >Department\n    <input\n      name=\"department\"\n      id=\"department\"\n      aria-describedby=\"department-state\"\n    />\n  </label>\n  <small id=\"department-state\">\n    <span class=\"state-on\">Available</span>\n    <span class=\"state-off\">Unavailable: enter an email above</span>\n  </small>\n</form-show-if>",
+					"marked": "&lt;label\n  &gt;Email address\n  &lt;input type=&quot;email&quot; name=&quot;email5&quot; /&gt;\n&lt;/label&gt;\n<mark>&lt;form-show-if conditions=&quot;email5=*&quot; disabled-class=&quot;disabled&quot;&gt;</mark>\n  &lt;label for=&quot;department&quot;\n    &gt;Department\n    &lt;input\n      name=&quot;department&quot;\n      id=&quot;department&quot;\n      aria-describedby=&quot;department-state&quot;\n    /&gt;\n  &lt;/label&gt;\n  &lt;small id=&quot;department-state&quot;&gt;\n    &lt;span class=&quot;state-on&quot;&gt;Available&lt;/span&gt;\n    &lt;span class=&quot;state-off&quot;&gt;Unavailable: enter an email above&lt;/span&gt;\n  &lt;/small&gt;\n<mark>&lt;/form-show-if&gt;</mark>"
+				}
+			],
+			"html": "<form action=\"#\">\n\t<label\n\t\t>Email address\n\t\t<input type=\"email\" name=\"email5\" />\n\t</label>\n\t<form-show-if conditions=\"email5=*\" disabled-class=\"disabled\">\n\t\t<label for=\"department\"\n\t\t\t>Department\n\t\t\t<input\n\t\t\t\tname=\"department\"\n\t\t\t\tid=\"department\"\n\t\t\t\taria-describedby=\"department-state\"\n\t\t\t/>\n\t\t</label>\n\t\t<small id=\"department-state\">\n\t\t\t<span class=\"state-on\">Available</span>\n\t\t\t<span class=\"state-off\">Unavailable: enter an email above</span>\n\t\t</small>\n\t</form-show-if>\n</form>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "both-classes",
+			"title": "Both Classes",
+			"description": "<p>\n\tCombine both classes to style available and unavailable fields without\n\tnative hiding.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": { "code": "Both Classes code 9", "live": "Live example" },
+			"live": { "html": "both-classes/example.html" },
+			"sources": [
+				{
+					"file": "both-classes/example.html",
+					"language": "html",
+					"code": "<label\n  >Email address\n  <input type=\"email\" name=\"email6\" />\n</label>\n<form-show-if\n  conditions=\"email6=*\"\n  enabled-class=\"enabled\"\n  disabled-class=\"disabled\"\n>\n  <label for=\"notes\"\n    >Notes\n    <textarea\n      name=\"notes\"\n      id=\"notes\"\n      rows=\"3\"\n      aria-describedby=\"notes-state\"\n    ></textarea>\n  </label>\n  <small id=\"notes-state\">\n    <span class=\"state-on\">Available</span>\n    <span class=\"state-off\">Unavailable: enter an email above</span>\n  </small>\n</form-show-if>",
+					"marked": "&lt;label\n  &gt;Email address\n  &lt;input type=&quot;email&quot; name=&quot;email6&quot; /&gt;\n&lt;/label&gt;\n<mark>&lt;form-show-if\n  conditions=&quot;email6=*&quot;\n  enabled-class=&quot;enabled&quot;\n  disabled-class=&quot;disabled&quot;\n&gt;</mark>\n  &lt;label for=&quot;notes&quot;\n    &gt;Notes\n    &lt;textarea\n      name=&quot;notes&quot;\n      id=&quot;notes&quot;\n      rows=&quot;3&quot;\n      aria-describedby=&quot;notes-state&quot;\n    &gt;&lt;/textarea&gt;\n  &lt;/label&gt;\n  &lt;small id=&quot;notes-state&quot;&gt;\n    &lt;span class=&quot;state-on&quot;&gt;Available&lt;/span&gt;\n    &lt;span class=&quot;state-off&quot;&gt;Unavailable: enter an email above&lt;/span&gt;\n  &lt;/small&gt;\n<mark>&lt;/form-show-if&gt;</mark>"
+				}
+			],
+			"html": "<form action=\"#\">\n\t<label\n\t\t>Email address\n\t\t<input type=\"email\" name=\"email6\" />\n\t</label>\n\t<form-show-if\n\t\tconditions=\"email6=*\"\n\t\tenabled-class=\"enabled\"\n\t\tdisabled-class=\"disabled\"\n\t>\n\t\t<label for=\"notes\"\n\t\t\t>Notes\n\t\t\t<textarea\n\t\t\t\tname=\"notes\"\n\t\t\t\tid=\"notes\"\n\t\t\t\trows=\"3\"\n\t\t\t\taria-describedby=\"notes-state\"\n\t\t\t></textarea>\n\t\t</label>\n\t\t<small id=\"notes-state\">\n\t\t\t<span class=\"state-on\">Available</span>\n\t\t\t<span class=\"state-off\">Unavailable: enter an email above</span>\n\t\t</small>\n\t</form-show-if>\n</form>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "sibling-label-input",
+			"title": "Sibling Label & Input",
+			"description": "<p>\n\t<code>label</code> and <code>input</code> as siblings instead of the\n\t<code>input</code> being nested in the <code>label</code>.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Sibling Label & Input code 10",
+				"live": "Live example"
+			},
+			"live": { "html": "sibling-label-input/example.html" },
+			"sources": [
+				{
+					"file": "sibling-label-input/example.html",
+					"language": "html",
+					"code": "<label\n  >Email address\n  <input type=\"email\" name=\"email7\" />\n</label>\n<form-show-if conditions=\"email7=*\">\n  <label for=\"field1\">Field label</label>\n  <input type=\"text\" id=\"field1\" name=\"field1\" />\n</form-show-if>",
+					"marked": "&lt;label\n  &gt;Email address\n  &lt;input type=&quot;email&quot; name=&quot;email7&quot; /&gt;\n&lt;/label&gt;\n<mark>&lt;form-show-if conditions=&quot;email7=*&quot;&gt;</mark>\n  &lt;label for=&quot;field1&quot;&gt;Field label&lt;/label&gt;\n  &lt;input type=&quot;text&quot; id=&quot;field1&quot; name=&quot;field1&quot; /&gt;\n<mark>&lt;/form-show-if&gt;</mark>"
+				}
+			],
+			"html": "<form action=\"#\">\n\t<label\n\t\t>Email address\n\t\t<input type=\"email\" name=\"email7\" />\n\t</label>\n\t<form-show-if conditions=\"email7=*\">\n\t\t<label for=\"field1\">Field label</label>\n\t\t<input type=\"text\" id=\"field1\" name=\"field1\" />\n\t</form-show-if>\n</form>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "label-with-nested-elements",
+			"title": "Label with Nested Elements",
+			"description": "<p>Works with labels containing one or more nested elements.</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Label with Nested Elements code 11",
+				"live": "Live example"
+			},
+			"live": { "html": "label-with-nested-elements/example.html" },
+			"sources": [
+				{
+					"file": "label-with-nested-elements/example.html",
+					"language": "html",
+					"code": "<label\n  >Email address\n  <input type=\"email\" name=\"email8\" />\n</label>\n<form-show-if conditions=\"email8=*\">\n  <label for=\"field2\"\n    ><span>Multi-part</span> <span>label text</span></label\n  >\n  <input id=\"field2\" name=\"field2\" />\n</form-show-if>",
+					"marked": "&lt;label\n  &gt;Email address\n  &lt;input type=&quot;email&quot; name=&quot;email8&quot; /&gt;\n&lt;/label&gt;\n<mark>&lt;form-show-if conditions=&quot;email8=*&quot;&gt;</mark>\n  &lt;label for=&quot;field2&quot;\n    &gt;&lt;span&gt;Multi-part&lt;/span&gt; &lt;span&gt;label text&lt;/span&gt;&lt;/label\n  &gt;\n  &lt;input id=&quot;field2&quot; name=&quot;field2&quot; /&gt;\n<mark>&lt;/form-show-if&gt;</mark>"
+				}
+			],
+			"html": "<form action=\"#\">\n\t<label\n\t\t>Email address\n\t\t<input type=\"email\" name=\"email8\" />\n\t</label>\n\t<form-show-if conditions=\"email8=*\">\n\t\t<label for=\"field2\"\n\t\t\t><span>Multi-part</span> <span>label text</span></label\n\t\t>\n\t\t<input id=\"field2\" name=\"field2\" />\n\t</form-show-if>\n</form>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "label-wrapping-input",
+			"title": "Label Wrapping Input",
+			"description": "<p>Label can wrap the <code>input</code> element.</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Label Wrapping Input code 12",
+				"live": "Live example"
+			},
+			"live": { "html": "label-wrapping-input/example.html" },
+			"sources": [
+				{
+					"file": "label-wrapping-input/example.html",
+					"language": "html",
+					"code": "<label\n  >Email address\n  <input type=\"email\" name=\"email9\" />\n</label>\n<form-show-if conditions=\"email9=*\">\n  <label\n    ><span>Wrapped input</span>\n    <input name=\"field3\" />\n  </label>\n</form-show-if>",
+					"marked": "&lt;label\n  &gt;Email address\n  &lt;input type=&quot;email&quot; name=&quot;email9&quot; /&gt;\n&lt;/label&gt;\n<mark>&lt;form-show-if conditions=&quot;email9=*&quot;&gt;</mark>\n  &lt;label\n    &gt;&lt;span&gt;Wrapped input&lt;/span&gt;\n    &lt;input name=&quot;field3&quot; /&gt;\n  &lt;/label&gt;\n<mark>&lt;/form-show-if&gt;</mark>"
+				}
+			],
+			"html": "<form action=\"#\">\n\t<label\n\t\t>Email address\n\t\t<input type=\"email\" name=\"email9\" />\n\t</label>\n\t<form-show-if conditions=\"email9=*\">\n\t\t<label\n\t\t\t><span>Wrapped input</span>\n\t\t\t<input name=\"field3\" />\n\t\t</label>\n\t</form-show-if>\n</form>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "multiple-fields-one-controller",
+			"title": "Multiple Fields, One Controller",
+			"description": "<p>\n\tKeep the controlling select available and give each dependent field its own\n\tcondition. Conditions compare values, not the controller’s disabled state;\n\thiding one field does not automatically disable its dependents.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Multiple Fields, One Controller code 13",
+				"live": "Live example"
+			},
+			"live": { "html": "multiple-fields-one-controller/example.html" },
+			"sources": [
+				{
+					"file": "multiple-fields-one-controller/example.html",
+					"language": "html",
+					"code": "<label for=\"feature-type\"\n  >Feature type\n  <select name=\"feature-type\" id=\"feature-type\">\n    <option value=\"\">Select...</option>\n    <option value=\"basic\">Basic</option>\n    <option value=\"advanced\">Advanced</option>\n  </select>\n</label>\n\n<form-show-if conditions=\"feature-type=*\">\n  <label for=\"feature-summary\"\n    >Feature summary\n    <input name=\"feature-summary\" id=\"feature-summary\" />\n  </label>\n</form-show-if>\n\n<form-show-if conditions=\"feature-type=advanced\">\n  <label for=\"config\"\n    >Advanced configuration\n    <textarea name=\"config\" id=\"config\" rows=\"3\"></textarea>\n  </label>\n</form-show-if>",
+					"marked": "&lt;label for=&quot;feature-type&quot;\n  &gt;Feature type\n  &lt;select name=&quot;feature-type&quot; id=&quot;feature-type&quot;&gt;\n    &lt;option value=&quot;&quot;&gt;Select...&lt;/option&gt;\n    &lt;option value=&quot;basic&quot;&gt;Basic&lt;/option&gt;\n    &lt;option value=&quot;advanced&quot;&gt;Advanced&lt;/option&gt;\n  &lt;/select&gt;\n&lt;/label&gt;\n\n<mark>&lt;form-show-if conditions=&quot;feature-type=*&quot;&gt;</mark>\n  &lt;label for=&quot;feature-summary&quot;\n    &gt;Feature summary\n    &lt;input name=&quot;feature-summary&quot; id=&quot;feature-summary&quot; /&gt;\n  &lt;/label&gt;\n<mark>&lt;/form-show-if&gt;</mark>\n\n<mark>&lt;form-show-if conditions=&quot;feature-type=advanced&quot;&gt;</mark>\n  &lt;label for=&quot;config&quot;\n    &gt;Advanced configuration\n    &lt;textarea name=&quot;config&quot; id=&quot;config&quot; rows=&quot;3&quot;&gt;&lt;/textarea&gt;\n  &lt;/label&gt;\n<mark>&lt;/form-show-if&gt;</mark>"
+				}
+			],
+			"html": "<form action=\"#\">\n\t<label for=\"feature-type\"\n\t\t>Feature type\n\t\t<select name=\"feature-type\" id=\"feature-type\">\n\t\t\t<option value=\"\">Select...</option>\n\t\t\t<option value=\"basic\">Basic</option>\n\t\t\t<option value=\"advanced\">Advanced</option>\n\t\t</select>\n\t</label>\n\n\t<form-show-if conditions=\"feature-type=*\">\n\t\t<label for=\"feature-summary\"\n\t\t\t>Feature summary\n\t\t\t<input name=\"feature-summary\" id=\"feature-summary\" />\n\t\t\t<small>Shown when a feature type is selected</small>\n\t\t</label>\n\t</form-show-if>\n\n\t<form-show-if conditions=\"feature-type=advanced\">\n\t\t<label for=\"config\"\n\t\t\t>Advanced configuration\n\t\t\t<textarea name=\"config\" id=\"config\" rows=\"3\"></textarea>\n\t\t\t<small>Shown when \"Advanced\" is selected</small>\n\t\t</label>\n\t</form-show-if>\n</form>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "contact-form-with-conditional-fields",
+			"title": "Contact Form with Conditional Fields",
+			"description": "<p>\n\tThis form collects contact preferences and conditionally shows contact\n\tdetail fields.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Contact Form with Conditional Fields code 14",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "contact-form-with-conditional-fields/example.html"
+			},
+			"sources": [
+				{
+					"file": "contact-form-with-conditional-fields/example.html",
+					"language": "html",
+					"code": "<fieldset>\n  <legend>How should we contact you?</legend>\n  <label\n    ><input type=\"checkbox\" name=\"contact[]\" value=\"email\" />\n    Email</label\n  >\n  <label\n    ><input type=\"checkbox\" name=\"contact[]\" value=\"phone\" />\n    Phone</label\n  >\n</fieldset>\n\n<form-show-if conditions=\"contact[]=email\">\n  <label for=\"contact-email\"\n    >Email address\n    <input type=\"email\" name=\"contact-email\" id=\"contact-email\" />\n  </label>\n</form-show-if>\n\n<form-show-if conditions=\"contact[]=phone\">\n  <label for=\"contact-phone\"\n    >Phone number\n    <input type=\"tel\" name=\"contact-phone\" id=\"contact-phone\" />\n  </label>\n</form-show-if>",
+					"marked": "&lt;fieldset&gt;\n  &lt;legend&gt;How should we contact you?&lt;/legend&gt;\n  &lt;label\n    &gt;&lt;input type=&quot;checkbox&quot; name=&quot;contact[]&quot; value=&quot;email&quot; /&gt;\n    Email&lt;/label\n  &gt;\n  &lt;label\n    &gt;&lt;input type=&quot;checkbox&quot; name=&quot;contact[]&quot; value=&quot;phone&quot; /&gt;\n    Phone&lt;/label\n  &gt;\n&lt;/fieldset&gt;\n\n<mark>&lt;form-show-if conditions=&quot;contact[]=email&quot;&gt;</mark>\n  &lt;label for=&quot;contact-email&quot;\n    &gt;Email address\n    &lt;input type=&quot;email&quot; name=&quot;contact-email&quot; id=&quot;contact-email&quot; /&gt;\n  &lt;/label&gt;\n<mark>&lt;/form-show-if&gt;</mark>\n\n<mark>&lt;form-show-if conditions=&quot;contact[]=phone&quot;&gt;</mark>\n  &lt;label for=&quot;contact-phone&quot;\n    &gt;Phone number\n    &lt;input type=&quot;tel&quot; name=&quot;contact-phone&quot; id=&quot;contact-phone&quot; /&gt;\n  &lt;/label&gt;\n<mark>&lt;/form-show-if&gt;</mark>"
+				}
+			],
+			"html": "<form action=\"#\">\n\t<label\n\t\t>Name\n\t\t<input type=\"text\" name=\"name\" required=\"\" />\n\t</label>\n\n\t<fieldset>\n\t\t<legend>How should we contact you?</legend>\n\t\t<label\n\t\t\t><input type=\"checkbox\" name=\"contact[]\" value=\"email\" />\n\t\t\tEmail</label\n\t\t>\n\t\t<label\n\t\t\t><input type=\"checkbox\" name=\"contact[]\" value=\"phone\" />\n\t\t\tPhone</label\n\t\t>\n\t</fieldset>\n\n\t<form-show-if conditions=\"contact[]=email\">\n\t\t<label for=\"contact-email\"\n\t\t\t>Email address\n\t\t\t<input type=\"email\" name=\"contact-email\" id=\"contact-email\" />\n\t\t</label>\n\t</form-show-if>\n\n\t<form-show-if conditions=\"contact[]=phone\">\n\t\t<label for=\"contact-phone\"\n\t\t\t>Phone number\n\t\t\t<input type=\"tel\" name=\"contact-phone\" id=\"contact-phone\" />\n\t\t</label>\n\t</form-show-if>\n\n\t<label for=\"message\"\n\t\t>Message\n\t\t<textarea name=\"message\" id=\"message\" required=\"\" rows=\"4\"></textarea>\n\t</label>\n\n\t<button type=\"submit\">Send</button>\n\t<button type=\"reset\">Reset</button>\n</form>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "manual-registration",
+			"title": "Manual registration",
+			"description": "",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Manual registration code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "manual-registration/example.html" },
+			"storybook": false,
+			"sources": [
+				{
+					"file": "esm/registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { FormShowIfElement } from 'https://esm.sh/@aarongustafson/form-show-if@3.3.0/form-show-if.js?bundle&target=es2022';\n\n  if (!customElements.get('form-show-if')) {\n    customElements.define('form-show-if', FormShowIfElement);\n  }\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { FormShowIfElement } from 'https://esm.sh/@aarongustafson/form-show-if@3.3.0/form-show-if.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('form-show-if')) {\n    customElements.define('form-show-if', FormShowIfElement);\n  }\n&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "manual-registration/example.html",
+					"language": "html",
+					"code": "<label for=\"contact-method\">Preferred contact method</label>\n<select id=\"contact-method\" name=\"contact-method\">\n  <option value=\"\">Select one</option>\n  <option value=\"email\">Email</option>\n  <option value=\"phone\">Phone</option>\n</select>\n<form-show-if conditions=\"contact-method=email\">\n  <label for=\"email\">Email address</label>\n  <input type=\"email\" id=\"email\" name=\"email\" />\n</form-show-if>",
+					"marked": "&lt;label for=&quot;contact-method&quot;&gt;Preferred contact method&lt;/label&gt;\n&lt;select id=&quot;contact-method&quot; name=&quot;contact-method&quot;&gt;\n  &lt;option value=&quot;&quot;&gt;Select one&lt;/option&gt;\n  &lt;option value=&quot;email&quot;&gt;Email&lt;/option&gt;\n  &lt;option value=&quot;phone&quot;&gt;Phone&lt;/option&gt;\n&lt;/select&gt;\n<mark>&lt;form-show-if conditions=&quot;contact-method=email&quot;&gt;</mark>\n  &lt;label for=&quot;email&quot;&gt;Email address&lt;/label&gt;\n  &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; /&gt;\n<mark>&lt;/form-show-if&gt;</mark>"
+				}
+			],
+			"html": "<form aria-label=\"Contact details\">\n\t<label for=\"contact-method\">Preferred contact method</label>\n\t<select id=\"contact-method\" name=\"contact-method\">\n\t\t<option value=\"\">Select one</option>\n\t\t<option value=\"email\">Email</option>\n\t\t<option value=\"phone\">Phone</option>\n\t</select>\n\t<form-show-if conditions=\"contact-method=email\">\n\t\t<label for=\"email\">Email address</label>\n\t\t<input type=\"email\" id=\"email\" name=\"email\" />\n\t</form-show-if>\n</form>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "automatic-registration",
+			"title": "Automatic registration",
+			"description": "",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Automatic registration code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "automatic-registration/example.html" },
+			"storybook": false,
+			"sources": [
+				{
+					"file": "unpkg/registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { defineFormShowIf } from 'https://unpkg.com/@aarongustafson/form-show-if@latest/define.js?module';\n\n  defineFormShowIf();\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { defineFormShowIf } from 'https://unpkg.com/@aarongustafson/form-show-if@latest/define.js?module';\n\n  defineFormShowIf();\n&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "automatic-registration/example.html",
+					"language": "html",
+					"code": "<label for=\"contact-method\">Preferred contact method</label>\n<select id=\"contact-method\" name=\"contact-method\">\n  <option value=\"\">Select one</option>\n  <option value=\"email\">Email</option>\n  <option value=\"phone\">Phone</option>\n</select>\n<form-show-if conditions=\"contact-method=email\">\n  <label for=\"email\">Email address</label>\n  <input type=\"email\" id=\"email\" name=\"email\" />\n</form-show-if>",
+					"marked": "&lt;label for=&quot;contact-method&quot;&gt;Preferred contact method&lt;/label&gt;\n&lt;select id=&quot;contact-method&quot; name=&quot;contact-method&quot;&gt;\n  &lt;option value=&quot;&quot;&gt;Select one&lt;/option&gt;\n  &lt;option value=&quot;email&quot;&gt;Email&lt;/option&gt;\n  &lt;option value=&quot;phone&quot;&gt;Phone&lt;/option&gt;\n&lt;/select&gt;\n<mark>&lt;form-show-if conditions=&quot;contact-method=email&quot;&gt;</mark>\n  &lt;label for=&quot;email&quot;&gt;Email address&lt;/label&gt;\n  &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; /&gt;\n<mark>&lt;/form-show-if&gt;</mark>"
+				}
+			],
+			"html": "<form aria-label=\"Contact details\">\n\t<label for=\"contact-method\">Preferred contact method</label>\n\t<select id=\"contact-method\" name=\"contact-method\">\n\t\t<option value=\"\">Select one</option>\n\t\t<option value=\"email\">Email</option>\n\t\t<option value=\"phone\">Phone</option>\n\t</select>\n\t<form-show-if conditions=\"contact-method=email\">\n\t\t<label for=\"email\">Email address</label>\n\t\t<input type=\"email\" id=\"email\" name=\"email\" />\n\t</form-show-if>\n</form>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		}
+	]
+}

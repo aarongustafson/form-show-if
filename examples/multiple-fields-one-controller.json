@@ -1,0 +1,21 @@
+{
+	"id": "multiple-fields-one-controller",
+	"title": "Multiple Fields, One Controller",
+	"description": "multiple-fields-one-controller/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Multiple Fields, One Controller code 13",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "multiple-fields-one-controller/example.html"
+	},
+	"sources": [
+		{
+			"file": "multiple-fields-one-controller/example.html",
+			"language": "html",
+			"include": ["L2-L14", "L16-L22", "L24-L25"]
+		}
+	]
+}

@@ -1,0 +1,21 @@
+{
+	"id": "label-with-nested-elements",
+	"title": "Label with Nested Elements",
+	"description": "label-with-nested-elements/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Label with Nested Elements code 11",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "label-with-nested-elements/example.html"
+	},
+	"sources": [
+		{
+			"file": "label-with-nested-elements/example.html",
+			"language": "html",
+			"include": ["L2-L11"]
+		}
+	]
+}

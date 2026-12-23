@@ -1,0 +1,35 @@
+:where(.demo, .component-story) fieldset,
+:where(.demo, .component-story) form-show-if:not([hidden]) {
+	min-inline-size: 0;
+}
+
+:where(.demo, .component-story) form-show-if:not([hidden]) {
+	display: block;
+}
+
+.component-story .visibly-hidden {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+	:where(.demo, .component-story) button[type='submit'],
+	:where(.demo, .component-story) button[type='reset'] {
+		max-inline-size: 100%;
+		padding: 0.5rem 1rem;
+	}
+
+	:where(.demo, .component-story) .other-radio,
+	:where(.demo, .component-story) .other-checkbox {
+		flex-wrap: wrap;
+	}
+
+	:where(.demo, .component-story) .other-radio form-show-if,
+	:where(.demo, .component-story) .other-checkbox form-show-if {
+		flex-basis: 100%;
+	}
+}

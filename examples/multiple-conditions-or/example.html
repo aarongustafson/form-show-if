@@ -1,0 +1,24 @@
+<form action="#">
+	<label
+		>Email address
+		<input type="email" name="email2" />
+	</label>
+
+	<label for="choose"
+		>Choose an option
+		<select name="choose" id="choose">
+			<option value="">Select...</option>
+			<option value="1">Option 1</option>
+			<option value="2">Option 2</option>
+			<option value="3">Option 3</option>
+		</select>
+	</label>
+
+	<form-show-if conditions="email2=*||choose=3">
+		<label for="details"
+			>Details
+			<input name="details" id="details" />
+			<small>Shown if email has a value OR Option 3 is selected</small>
+		</label>
+	</form-show-if>
+</form>

@@ -1,0 +1,18 @@
+<form action="#">
+	<fieldset>
+		<legend>Choose an option</legend>
+		<label><input type="radio" name="radio" value="1" /> Option 1</label>
+		<label><input type="radio" name="radio" value="2" /> Option 2</label>
+		<div class="other-radio">
+			<label
+				><input type="radio" name="radio" value="other" /> Other</label
+			>
+			<form-show-if conditions="radio=other">
+				<label class="dependent"
+					><span class="visibly-hidden">Other value</span>
+					<input name="radio-other" />
+				</label>
+			</form-show-if>
+		</div>
+	</fieldset>
+</form>

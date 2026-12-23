@@ -249,9 +249,9 @@ The demo styles keep reading colors paired. Solid/dashed outlines and authored
 availability text convey the state; green/red accents are supplementary:
 
 ```css
-.enabled label,
-[disabled-class='disabled'] label,
-.disabled label {
+form-show-if.enabled label,
+form-show-if[disabled-class='disabled'] label,
+form-show-if.disabled label {
 	outline: 2px solid currentColor;
 	outline-offset: 0.25rem;
 	background: Canvas;
@@ -259,15 +259,15 @@ availability text convey the state; green/red accents are supplementary:
 	border-inline-start: 0.25rem solid #17652e;
 	padding: 0.75rem;
 }
-.disabled label {
+form-show-if.disabled label {
 	outline-style: dashed;
 	border-inline-start-color: #982b39;
 }
-.state-off,
-.disabled .state-on {
+form-show-if .state-off,
+form-show-if.disabled .state-on {
 	display: none;
 }
-.disabled .state-off {
+form-show-if.disabled .state-off {
 	display: inline;
 }
 ```
@@ -313,6 +313,11 @@ This web component works in all modern browsers that support:
 For older browsers, you may need polyfills for Custom Elements.
 
 ## Development
+
+Edit demo examples in [examples/](examples/README.md), then run
+`npm run examples:build` to update the demo pages and published catalog.
+`npm run examples:check` checks that the generated files are current;
+`npm run pages:build` stages the public site in `_site/`.
 
 Browser CI uses the official Playwright image rather than downloading browser
 engines and system packages on each run. Keep its version in

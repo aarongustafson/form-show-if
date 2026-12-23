@@ -1,0 +1,24 @@
+form-show-if.enabled label,
+form-show-if[disabled-class='disabled'] label,
+form-show-if.disabled label {
+	outline: 2px solid currentColor;
+	outline-offset: 0.25rem;
+	background: Canvas;
+	color: CanvasText;
+	border-inline-start: 0.25rem solid #17652e;
+	padding: 0.75rem;
+}
+
+form-show-if.disabled label {
+	outline-style: dashed;
+	border-inline-start-color: #982b39;
+}
+
+form-show-if .state-off,
+form-show-if.disabled .state-on {
+	display: none;
+}
+
+form-show-if.disabled .state-off {
+	display: inline;
+}

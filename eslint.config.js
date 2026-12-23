@@ -8,6 +8,7 @@ export default [
 			'package-lock.json',
 			'demo/**',
 			'coverage/**',
+			'_site/**',
 			'playwright-report/**',
 			'test-results/**',
 			'test/types.ts',
@@ -20,7 +21,12 @@ export default [
 		},
 	},
 	{
-		files: ['**/*.test.js', 'test/**/*.js', 'vitest.config.js'],
+		files: [
+			'**/*.test.js',
+			'test/**/*.js',
+			'scripts/**/*.js',
+			'vitest.config.js',
+		],
 		rules: {
 			'import-x/no-extraneous-dependencies': [
 				'error',

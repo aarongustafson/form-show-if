@@ -1,0 +1,25 @@
+{
+	"id": "show-field-if-another-field-has-any-value",
+	"title": "Show Field if Another Field Has Any Value",
+	"description": "show-field-if-another-field-has-any-value/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Show Field if Another Field Has Any Value code 1",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "show-field-if-another-field-has-any-value/example.html"
+	},
+	"sources": [
+		{
+			"file": "index/registration.html",
+			"language": "html"
+		},
+		{
+			"file": "show-field-if-another-field-has-any-value/example.html",
+			"language": "html",
+			"include": ["L2-L10", "L12-L13"]
+		}
+	]
+}

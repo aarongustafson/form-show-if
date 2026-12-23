@@ -12,12 +12,15 @@
 		<header>
 			<p class="eyebrow">Web component / Examples</p>
 			<h1>&lt;form-show-if&gt;</h1>
-			<p class="lede">
+			<div class="lede">
 				A web component that conditionally shows or hides form fields
 				based on the values of other fields. See the
-				<a href="../">README</a>
+				<a
+					href="https://github.com/aarongustafson/form-show-if/blob/main/README.md"
+					>README</a
+				>
 				for installation and API documentation.
-			</p>
+			</div>
 			<nav aria-label="Component resources">
 				<a
 					href="https://github.com/aarongustafson/form-show-if/blob/main/README.md"
@@ -60,18 +63,16 @@
 				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
 			></p>
 		</header>
-
 		<main id="main" tabindex="-1">
 			<p
 				id="microlighter-status"
 				class="enhancement-status"
 				role="status"
+				hidden
 				data-loading-message="Loading optional code highlighting and Copy controls."
 				data-failure-message="MicroLighter could not load. Code remains readable and selectable; the component loads independently."
 				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load. The component loads independently."
-				hidden
 			></p>
-
 			<p class="note">
 				Use the labeled controls to reveal dependent fields. Revealing a
 				field does not move focus. Without JavaScript or if the module
@@ -79,15 +80,14 @@
 				Custom-class examples use visible availability text and
 				solid/dashed outlines; green/red accents are supplementary.
 			</p>
-			<!-- Basic Conditional Show/Hide -->
-			<section>
+
+			<section class="demo-section" id="basic-conditional-show-hide">
 				<h2>Basic Conditional Show/Hide</h2>
 				<p>
 					Simple conditions that show a field when another field has
 					any value.
 				</p>
-
-				<div
+				<section
 					class="demo-section"
 					id="show-field-if-another-field-has-any-value"
 				>
@@ -96,6 +96,7 @@
 						Using <code>conditions="email=*"</code> shows the field
 						when the email field contains any value.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -106,19 +107,20 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Show Field if Another Field Has Any Value code 1"
 									tabindex="0"
-								><code>&lt;label&gt;Email address
-  &lt;input type="email" name="email" /&gt;
+									aria-label="Show Field if Another Field Has Any Value code 1"
+									data-language="html"
+								><code><mark>&lt;script src=&quot;../define.js&quot; type=&quot;module&quot;&gt;&lt;/script&gt;</mark>
+
+&lt;label
+  &gt;Email address
+  &lt;input type=&quot;email&quot; name=&quot;email&quot; /&gt;
 &lt;/label&gt;
 
-<mark>&lt;form-show-if
-  conditions="email=*"&gt;</mark>
-  &lt;label for="phone"&gt;Phone number
-    &lt;input 
-      name="phone" 
-      id="phone" 
-      type="tel" /&gt;
+<mark>&lt;form-show-if conditions=&quot;email=*&quot;&gt;</mark>
+  &lt;label for=&quot;phone&quot;
+    &gt;Phone number
+    &lt;input name=&quot;phone&quot; id=&quot;phone&quot; type=&quot;tel&quot; /&gt;
   &lt;/label&gt;
 <mark>&lt;/form-show-if&gt;</mark></code></pre>
 							</micro-lighter>
@@ -148,25 +150,24 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- OR Logic -->
-			<section>
+			<section class="demo-section" id="or-logic">
 				<h2>OR Logic</h2>
 				<p>
 					Show a field when <em>any</em> of multiple conditions are
-					met using the <code>||</code>
+					met using the
+					<code>||</code>
 					operator.
 				</p>
-
-				<div class="demo-section" id="multiple-conditions-or">
+				<section class="demo-section" id="multiple-conditions-or">
 					<h3>Multiple Conditions (OR)</h3>
 					<p>
 						Using <code>conditions="email2=*||choose=3"</code> shows
 						the field when either the email field has a value OR the
 						select has "Option 3" chosen.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -177,25 +178,28 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Multiple Conditions (OR) code 2"
 									tabindex="0"
-								><code>&lt;label&gt;Email address
-  &lt;input type="email" name="email2" /&gt;
+									aria-label="Multiple Conditions (OR) code 2"
+									data-language="html"
+								><code>&lt;label
+  &gt;Email address
+  &lt;input type=&quot;email&quot; name=&quot;email2&quot; /&gt;
 &lt;/label&gt;
 
-&lt;label for="choose"&gt;Choose an option
-  &lt;select name="choose" id="choose"&gt;
-    &lt;option value=""&gt;Select...&lt;/option&gt;
-    &lt;option value="1"&gt;Option 1&lt;/option&gt;
-    &lt;option value="2"&gt;Option 2&lt;/option&gt;
-    &lt;option value="3"&gt;Option 3&lt;/option&gt;
+&lt;label for=&quot;choose&quot;
+  &gt;Choose an option
+  &lt;select name=&quot;choose&quot; id=&quot;choose&quot;&gt;
+    &lt;option value=&quot;&quot;&gt;Select...&lt;/option&gt;
+    &lt;option value=&quot;1&quot;&gt;Option 1&lt;/option&gt;
+    &lt;option value=&quot;2&quot;&gt;Option 2&lt;/option&gt;
+    &lt;option value=&quot;3&quot;&gt;Option 3&lt;/option&gt;
   &lt;/select&gt;
 &lt;/label&gt;
 
-<mark>&lt;form-show-if
-  conditions="email2=*||choose=3"&gt;</mark>
-  &lt;label for="details"&gt;Details
-    &lt;input name="details" id="details" /&gt;
+<mark>&lt;form-show-if conditions=&quot;email2=*||choose=3&quot;&gt;</mark>
+  &lt;label for=&quot;details&quot;
+    &gt;Details
+    &lt;input name=&quot;details&quot; id=&quot;details&quot; /&gt;
   &lt;/label&gt;
 <mark>&lt;/form-show-if&gt;</mark></code></pre>
 							</micro-lighter>
@@ -236,23 +240,21 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- Specific Value Matching -->
-			<section>
+			<section class="demo-section" id="specific-value-matching">
 				<h2>Specific Value Matching</h2>
 				<p>
 					Show a field only when another field matches an exact value.
 				</p>
-
-				<div class="demo-section" id="exact-value-match">
+				<section class="demo-section" id="exact-value-match">
 					<h3>Exact Value Match</h3>
 					<p>
 						Using <code>conditions="email3=foo@bar.tld"</code> shows
 						the field only when the email field contains that exact
 						value.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -263,16 +265,18 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Exact Value Match code 3"
 									tabindex="0"
-								><code>&lt;label&gt;Email address
-  &lt;input type="email" name="email3" /&gt;
+									aria-label="Exact Value Match code 3"
+									data-language="html"
+								><code>&lt;label
+  &gt;Email address
+  &lt;input type=&quot;email&quot; name=&quot;email3&quot; /&gt;
 &lt;/label&gt;
 
-<mark>&lt;form-show-if
-  conditions="email3=foo@bar.tld"&gt;</mark>
-  &lt;label for="secret"&gt;Secret code
-    &lt;input name="secret" id="secret" /&gt;
+<mark>&lt;form-show-if conditions=&quot;email3=foo@bar.tld&quot;&gt;</mark>
+  &lt;label for=&quot;secret&quot;
+    &gt;Secret code
+    &lt;input name=&quot;secret&quot; id=&quot;secret&quot; /&gt;
   &lt;/label&gt;
 <mark>&lt;/form-show-if&gt;</mark></code></pre>
 							</micro-lighter>
@@ -300,23 +304,21 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- Radio & Checkbox Integration -->
-			<section>
-				<h2>Radio & Checkbox Integration</h2>
+			<section class="demo-section" id="radio-and-checkbox-integration">
+				<h2>Radio &amp; Checkbox Integration</h2>
 				<p>
 					Common pattern for "Other" options in radio and checkbox
 					groups.
 				</p>
-
-				<div class="demo-section" id="radio-other-pattern">
-					<h3>Radio "Other" Pattern</h3>
+				<section class="demo-section" id="radio-other-pattern">
+					<h3>Radio &quot;Other&quot; Pattern</h3>
 					<p>
 						When a user selects "Other", a text field appears for
 						them to specify.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -327,31 +329,21 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label='Radio "Other" Pattern code 4'
 									tabindex="0"
+									aria-label='Radio "Other" Pattern code 4'
+									data-language="html"
 								><code>&lt;fieldset&gt;
   &lt;legend&gt;Choose an option&lt;/legend&gt;
-  &lt;label&gt;
-    &lt;input type="radio" 
-      name="radio" value="1" /&gt;
-    Option 1
-  &lt;/label&gt;
-  &lt;label&gt;
-    &lt;input type="radio" 
-      name="radio" value="2" /&gt;
-    Option 2
-  &lt;/label&gt;
-  &lt;div class="other-radio"&gt;
-    &lt;label&gt;
-      &lt;input type="radio" 
-        name="radio" value="other" /&gt;
-      Other
-    &lt;/label&gt;
-    <mark>&lt;form-show-if
-      conditions="radio=other"&gt;</mark>
-      &lt;label class="dependent"&gt;
-        &lt;span class="visibly-hidden"&gt;Other value&lt;/span&gt;
-        &lt;input name="radio-other" /&gt;
+  &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;radio&quot; value=&quot;1&quot; /&gt; Option 1&lt;/label&gt;
+  &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;radio&quot; value=&quot;2&quot; /&gt; Option 2&lt;/label&gt;
+  &lt;div class=&quot;other-radio&quot;&gt;
+    &lt;label
+      &gt;&lt;input type=&quot;radio&quot; name=&quot;radio&quot; value=&quot;other&quot; /&gt; Other&lt;/label
+    &gt;
+    <mark>&lt;form-show-if conditions=&quot;radio=other&quot;&gt;</mark>
+      &lt;label class=&quot;dependent&quot;
+        &gt;&lt;span class=&quot;visibly-hidden&quot;&gt;Other value&lt;/span&gt;
+        &lt;input name=&quot;radio-other&quot; /&gt;
       &lt;/label&gt;
     <mark>&lt;/form-show-if&gt;</mark>
   &lt;/div&gt;
@@ -404,14 +396,14 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
-
-				<div class="demo-section" id="checkbox-other-pattern">
-					<h3>Checkbox "Other" Pattern</h3>
+				</section>
+				<section class="demo-section" id="checkbox-other-pattern">
+					<h3>Checkbox &quot;Other&quot; Pattern</h3>
 					<p>
 						Similar to radio, but works with checkbox arrays using
 						<code>checkbox[]=other</code> syntax.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -422,32 +414,28 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label='Checkbox "Other" Pattern code 5'
 									tabindex="0"
+									aria-label='Checkbox "Other" Pattern code 5'
+									data-language="html"
 								><code>&lt;fieldset&gt;
   &lt;legend&gt;Choose options&lt;/legend&gt;
-  &lt;label&gt;
-    &lt;input type="checkbox" 
-      name="checkbox[]" value="1" /&gt;
-    Option 1
-  &lt;/label&gt;
-  &lt;label&gt;
-    &lt;input type="checkbox" 
-      name="checkbox[]" value="2" /&gt;
-    Option 2
-  &lt;/label&gt;
-  &lt;div class="other-checkbox"&gt;
-    &lt;label&gt;
-      &lt;input type="checkbox" 
-        name="checkbox[]" 
-        value="other" /&gt;
-      Other
-    &lt;/label&gt;
-    <mark>&lt;form-show-if
-      conditions="checkbox[]=other"&gt;</mark>
-      &lt;label class="dependent"&gt;
-        &lt;span class="visibly-hidden"&gt;Other value&lt;/span&gt;
-        &lt;input name="checkbox-other" /&gt;
+  &lt;label
+    &gt;&lt;input type=&quot;checkbox&quot; name=&quot;checkbox[]&quot; value=&quot;1&quot; /&gt; Option
+    1&lt;/label
+  &gt;
+  &lt;label
+    &gt;&lt;input type=&quot;checkbox&quot; name=&quot;checkbox[]&quot; value=&quot;2&quot; /&gt; Option
+    2&lt;/label
+  &gt;
+  &lt;div class=&quot;other-checkbox&quot;&gt;
+    &lt;label
+      &gt;&lt;input type=&quot;checkbox&quot; name=&quot;checkbox[]&quot; value=&quot;other&quot; /&gt;
+      Other&lt;/label
+    &gt;
+    <mark>&lt;form-show-if conditions=&quot;checkbox[]=other&quot;&gt;</mark>
+      &lt;label class=&quot;dependent&quot;
+        &gt;&lt;span class=&quot;visibly-hidden&quot;&gt;Other value&lt;/span&gt;
+        &lt;input name=&quot;checkbox-other&quot; /&gt;
       &lt;/label&gt;
     <mark>&lt;/form-show-if&gt;</mark>
   &lt;/div&gt;
@@ -502,76 +490,20 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- Custom CSS Classes -->
-			<section id="custom-css-classes" class="demo-section">
+			<section class="demo-section" id="custom-css-classes">
 				<h2>Custom CSS Classes</h2>
-				<p>
-					Use <code>enabled-class</code> to style available fields.
-					Providing <code>disabled-class</code> replaces native hiding
-					with a class; unless your CSS hides it, the unavailable
-					field stays visible but disabled and is excluded from
-					submission.
-				</p>
-				<div class="code-demo-pair">
-					<tabbed-interface data-demo-tabs presentation="linear">
-						<h3 data-demo-tab="code" hidden>Code</h3>
-						<micro-lighter
-							class="code-panel"
-							language="html"
-							controls="copy"
-							data-label="HTML"
-						>
-							<pre
-								aria-label="Custom CSS Classes code 6"
-								tabindex="0"
-							><code>&lt;style&gt;
-.enabled label,
-[disabled-class='disabled'] label,
-.disabled label {
-  outline: 2px solid currentColor;
-  outline-offset: 0.25rem;
-  background: Canvas;
-  color: CanvasText;
-  border-inline-start: 0.25rem solid #17652e;
-  padding: 0.75rem;
-}
-.disabled label {
-  outline-style: dashed;
-  border-inline-start-color: #982b39;
-}
-.state-off,
-.disabled .state-on {
-  display: none;
-}
-.disabled .state-off {
-  display: inline;
-}
-&lt;/style&gt;</code></pre>
-						</micro-lighter>
-						<h3 data-demo-tab="live" hidden>Live example</h3>
-						<div class="demo" data-demo-label="Live example">
-							<p>
-								Available fields use a solid outline.
-								Unavailable fields use a dashed outline and
-								native disabled behavior. The fields below have
-								authored status descriptions, which you can
-								translate or replace. This CSS does not generate
-								labels or messages.
-							</p>
-						</div>
-					</tabbed-interface>
-				</div>
-
-				<div class="demo-section" id="enabled-class">
-					<h3>Enabled Class</h3>
+				<section class="demo-section" id="class-style-guide">
+					<h3>Style availability without relying on color</h3>
 					<p>
-						The <code>enabled-class</code> attribute adds a CSS
-						class when the field should be visible, like
-						<code>enabled-class="enabled"</code>.
+						Use <code>enabled-class</code> to style available
+						fields. Providing <code>disabled-class</code> replaces
+						native hiding with a class; unless your CSS hides it,
+						the unavailable field stays visible but disabled and is
+						excluded from submission.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -582,20 +514,85 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Enabled Class code 7"
 									tabindex="0"
-								><code>&lt;label&gt;Email address
-  &lt;input type="email" name="email4" /&gt;
-&lt;/label&gt;
+									aria-label="Custom CSS Classes code 6"
+									data-language="html"
+								><code>&lt;style&gt;
+<mark>form-show-if.enabled label,
+form-show-if[disabled-class='disabled'] label,
+form-show-if.disabled label {
+  outline: 2px solid currentColor;
+  outline-offset: 0.25rem;
+  background: Canvas;
+  color: CanvasText;
+  border-inline-start: 0.25rem solid #17652e;
+  padding: 0.75rem;
+}
 
-<mark>&lt;form-show-if
-  conditions="email4=*"
-  enabled-class="enabled"&gt;</mark>
-  &lt;label for="company"&gt;Company
-    &lt;input name="company" id="company"
-      aria-describedby="company-state" /&gt;
+form-show-if.disabled label {
+  outline-style: dashed;
+  border-inline-start-color: #982b39;
+}
+
+form-show-if .state-off,
+form-show-if.disabled .state-on {
+  display: none;
+}
+
+form-show-if.disabled .state-off {
+  display: inline;
+}</mark>
+&lt;/style&gt;</code></pre>
+							</micro-lighter>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<p>
+									Available fields use a solid outline.
+									Unavailable fields use a dashed outline and
+									native disabled behavior. The fields below
+									have authored status descriptions, which you
+									can translate or replace. This CSS does not
+									generate labels or messages.
+								</p>
+							</div>
+						</tabbed-interface>
+					</div>
+				</section>
+				<section class="demo-section" id="enabled-class">
+					<h3>Enabled Class</h3>
+					<p>
+						The <code>enabled-class</code> attribute adds a CSS
+						class when the field should be visible, like
+						<code>enabled-class="enabled"</code>.
+					</p>
+
+					<div class="code-demo-pair">
+						<tabbed-interface data-demo-tabs presentation="linear">
+							<h4 data-demo-tab="code" hidden>Code</h4>
+							<micro-lighter
+								class="code-panel"
+								language="html"
+								controls="copy"
+								data-label="HTML"
+							>
+								<pre
+									tabindex="0"
+									aria-label="Enabled Class code 7"
+									data-language="html"
+								><code>&lt;label
+  &gt;Email address
+  &lt;input type=&quot;email&quot; name=&quot;email4&quot; /&gt;
+&lt;/label&gt;
+<mark>&lt;form-show-if conditions=&quot;email4=*&quot; enabled-class=&quot;enabled&quot;&gt;</mark>
+  &lt;label for=&quot;company&quot;
+    &gt;Company
+    &lt;input
+      name=&quot;company&quot;
+      id=&quot;company&quot;
+      aria-describedby=&quot;company-state&quot;
+    /&gt;
   &lt;/label&gt;
-  &lt;small id="company-state" class="state-on"&gt;Available&lt;/small&gt;
+  &lt;small id=&quot;company-state&quot; class=&quot;state-on&quot;&gt;Available&lt;/small&gt;
 <mark>&lt;/form-show-if&gt;</mark></code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
@@ -627,15 +624,15 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
-
-				<div class="demo-section" id="disabled-class">
+				</section>
+				<section class="demo-section" id="disabled-class">
 					<h3>Disabled Class</h3>
 					<p>
 						The <code>disabled-class</code> attribute adds a CSS
 						class when conditions do not match, like
 						<code>disabled-class="disabled"</code>.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -646,23 +643,25 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Disabled Class code 8"
 									tabindex="0"
-								><code>&lt;label&gt;Email address
-  &lt;input type="email" name="email5" /&gt;
+									aria-label="Disabled Class code 8"
+									data-language="html"
+								><code>&lt;label
+  &gt;Email address
+  &lt;input type=&quot;email&quot; name=&quot;email5&quot; /&gt;
 &lt;/label&gt;
-
-<mark>&lt;form-show-if
-  conditions="email5=*"
-  disabled-class="disabled"&gt;</mark>
-  &lt;label for="department"&gt;Department
-    &lt;input 
-      name="department" 
-      id="department" aria-describedby="department-state" /&gt;
+<mark>&lt;form-show-if conditions=&quot;email5=*&quot; disabled-class=&quot;disabled&quot;&gt;</mark>
+  &lt;label for=&quot;department&quot;
+    &gt;Department
+    &lt;input
+      name=&quot;department&quot;
+      id=&quot;department&quot;
+      aria-describedby=&quot;department-state&quot;
+    /&gt;
   &lt;/label&gt;
-  &lt;small id="department-state"&gt;
-    &lt;span class="state-on"&gt;Available&lt;/span&gt;
-    &lt;span class="state-off"&gt;Unavailable: enter an email above&lt;/span&gt;
+  &lt;small id=&quot;department-state&quot;&gt;
+    &lt;span class=&quot;state-on&quot;&gt;Available&lt;/span&gt;
+    &lt;span class=&quot;state-off&quot;&gt;Unavailable: enter an email above&lt;/span&gt;
   &lt;/small&gt;
 <mark>&lt;/form-show-if&gt;</mark></code></pre>
 							</micro-lighter>
@@ -699,14 +698,14 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
-
-				<div class="demo-section" id="both-classes">
+				</section>
+				<section class="demo-section" id="both-classes">
 					<h3>Both Classes</h3>
 					<p>
 						Combine both classes to style available and unavailable
 						fields without native hiding.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -717,24 +716,30 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Both Classes code 9"
 									tabindex="0"
-								><code>&lt;label&gt;Email address
-  &lt;input type="email" name="email6" /&gt;
+									aria-label="Both Classes code 9"
+									data-language="html"
+								><code>&lt;label
+  &gt;Email address
+  &lt;input type=&quot;email&quot; name=&quot;email6&quot; /&gt;
 &lt;/label&gt;
-
 <mark>&lt;form-show-if
-  conditions="email6=*"
-  enabled-class="enabled"
-  disabled-class="disabled"&gt;</mark>
-  &lt;label for="notes"&gt;Notes
-    &lt;textarea 
-      name="notes" 
-      id="notes" aria-describedby="notes-state"&gt;&lt;/textarea&gt;
+  conditions=&quot;email6=*&quot;
+  enabled-class=&quot;enabled&quot;
+  disabled-class=&quot;disabled&quot;
+&gt;</mark>
+  &lt;label for=&quot;notes&quot;
+    &gt;Notes
+    &lt;textarea
+      name=&quot;notes&quot;
+      id=&quot;notes&quot;
+      rows=&quot;3&quot;
+      aria-describedby=&quot;notes-state&quot;
+    &gt;&lt;/textarea&gt;
   &lt;/label&gt;
-  &lt;small id="notes-state"&gt;
-    &lt;span class="state-on"&gt;Available&lt;/span&gt;
-    &lt;span class="state-off"&gt;Unavailable: enter an email above&lt;/span&gt;
+  &lt;small id=&quot;notes-state&quot;&gt;
+    &lt;span class=&quot;state-on&quot;&gt;Available&lt;/span&gt;
+    &lt;span class=&quot;state-off&quot;&gt;Unavailable: enter an email above&lt;/span&gt;
   &lt;/small&gt;
 <mark>&lt;/form-show-if&gt;</mark></code></pre>
 							</micro-lighter>
@@ -773,24 +778,22 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- Label Structure Variations -->
-			<section>
+			<section class="demo-section" id="label-structure-variations">
 				<h2>Label Structure Variations</h2>
 				<p>
 					The component works with different <code>label</code> /
 					<code>input</code> markup patterns.
 				</p>
-
-				<div class="demo-section" id="sibling-label-input">
-					<h3>Sibling Label & Input</h3>
+				<section class="demo-section" id="sibling-label-input">
+					<h3>Sibling Label &amp; Input</h3>
 					<p>
 						<code>label</code> and <code>input</code> as siblings
 						instead of the <code>input</code> being nested in the
 						<code>label</code>.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -801,21 +804,16 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Sibling Label &amp; Input code 10"
 									tabindex="0"
-								><code>&lt;label&gt;Email address
-  &lt;input type="email" name="email7" /&gt;
+									aria-label="Sibling Label &amp; Input code 10"
+									data-language="html"
+								><code>&lt;label
+  &gt;Email address
+  &lt;input type=&quot;email&quot; name=&quot;email7&quot; /&gt;
 &lt;/label&gt;
-
-<mark>&lt;form-show-if
-  conditions="email7=*"&gt;</mark>
-  &lt;label for="field1"&gt;
-    Field label
-  &lt;/label&gt;
-  &lt;input 
-    type="text" 
-    id="field1" 
-    name="field1" /&gt;
+<mark>&lt;form-show-if conditions=&quot;email7=*&quot;&gt;</mark>
+  &lt;label for=&quot;field1&quot;&gt;Field label&lt;/label&gt;
+  &lt;input type=&quot;text&quot; id=&quot;field1&quot; name=&quot;field1&quot; /&gt;
 <mark>&lt;/form-show-if&gt;</mark></code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
@@ -837,14 +835,14 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
-
-				<div class="demo-section" id="label-with-nested-elements">
+				</section>
+				<section class="demo-section" id="label-with-nested-elements">
 					<h3>Label with Nested Elements</h3>
 					<p>
 						Works with labels containing one or more nested
 						elements.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -855,19 +853,18 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Label with Nested Elements code 11"
 									tabindex="0"
-								><code>&lt;label&gt;Email address
-  &lt;input type="email" name="email8" /&gt;
+									aria-label="Label with Nested Elements code 11"
+									data-language="html"
+								><code>&lt;label
+  &gt;Email address
+  &lt;input type=&quot;email&quot; name=&quot;email8&quot; /&gt;
 &lt;/label&gt;
-
-<mark>&lt;form-show-if
-  conditions="email8=*"&gt;</mark>
-  &lt;label for="field2"&gt;
-    &lt;span&gt;Multi-part&lt;/span&gt;
-    &lt;span&gt;label text&lt;/span&gt;
-  &lt;/label&gt;
-  &lt;input id="field2" name="field2" /&gt;
+<mark>&lt;form-show-if conditions=&quot;email8=*&quot;&gt;</mark>
+  &lt;label for=&quot;field2&quot;
+    &gt;&lt;span&gt;Multi-part&lt;/span&gt; &lt;span&gt;label text&lt;/span&gt;&lt;/label
+  &gt;
+  &lt;input id=&quot;field2&quot; name=&quot;field2&quot; /&gt;
 <mark>&lt;/form-show-if&gt;</mark></code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
@@ -888,11 +885,11 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
-
-				<div class="demo-section" id="label-wrapping-input">
+				</section>
+				<section class="demo-section" id="label-wrapping-input">
 					<h3>Label Wrapping Input</h3>
 					<p>Label can wrap the <code>input</code> element.</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -903,17 +900,17 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Label Wrapping Input code 12"
 									tabindex="0"
-								><code>&lt;label&gt;Email address
-  &lt;input type="email" name="email9" /&gt;
+									aria-label="Label Wrapping Input code 12"
+									data-language="html"
+								><code>&lt;label
+  &gt;Email address
+  &lt;input type=&quot;email&quot; name=&quot;email9&quot; /&gt;
 &lt;/label&gt;
-
-<mark>&lt;form-show-if
-  conditions="email9=*"&gt;</mark>
-  &lt;label&gt;
-    &lt;span&gt;Wrapped input&lt;/span&gt;
-    &lt;input name="field3" /&gt;
+<mark>&lt;form-show-if conditions=&quot;email9=*&quot;&gt;</mark>
+  &lt;label
+    &gt;&lt;span&gt;Wrapped input&lt;/span&gt;
+    &lt;input name=&quot;field3&quot; /&gt;
   &lt;/label&gt;
 <mark>&lt;/form-show-if&gt;</mark></code></pre>
 							</micro-lighter>
@@ -934,15 +931,15 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- Complex Examples -->
-			<section>
+			<section class="demo-section" id="complex-examples">
 				<h2>Complex Examples</h2>
 				<p>More advanced use cases combining multiple techniques.</p>
-
-				<div class="demo-section" id="multiple-fields-one-controller">
+				<section
+					class="demo-section"
+					id="multiple-fields-one-controller"
+				>
 					<h3>Multiple Fields, One Controller</h3>
 					<p>
 						Keep the controlling select available and give each
@@ -950,6 +947,7 @@
 						values, not the controller’s disabled state; hiding one
 						field does not automatically disable its dependents.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -960,30 +958,29 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Multiple Fields, One Controller code 13"
 									tabindex="0"
-								><code>&lt;label for="feature-type"&gt;Feature type
-  &lt;select name="feature-type" id="feature-type"&gt;
-    &lt;option value=""&gt;Select...&lt;/option&gt;
-    &lt;option value="basic"&gt;Basic&lt;/option&gt;
-    &lt;option value="advanced"&gt;Advanced&lt;/option&gt;
+									aria-label="Multiple Fields, One Controller code 13"
+									data-language="html"
+								><code>&lt;label for=&quot;feature-type&quot;
+  &gt;Feature type
+  &lt;select name=&quot;feature-type&quot; id=&quot;feature-type&quot;&gt;
+    &lt;option value=&quot;&quot;&gt;Select...&lt;/option&gt;
+    &lt;option value=&quot;basic&quot;&gt;Basic&lt;/option&gt;
+    &lt;option value=&quot;advanced&quot;&gt;Advanced&lt;/option&gt;
   &lt;/select&gt;
 &lt;/label&gt;
 
-<mark>&lt;form-show-if
-  conditions="feature-type=*"&gt;</mark>
-  &lt;label for="feature-summary"&gt;Feature summary
-    &lt;input name="feature-summary" id="feature-summary" /&gt;
+<mark>&lt;form-show-if conditions=&quot;feature-type=*&quot;&gt;</mark>
+  &lt;label for=&quot;feature-summary&quot;
+    &gt;Feature summary
+    &lt;input name=&quot;feature-summary&quot; id=&quot;feature-summary&quot; /&gt;
   &lt;/label&gt;
 <mark>&lt;/form-show-if&gt;</mark>
 
-<mark>&lt;form-show-if
-  conditions="feature-type=advanced"&gt;</mark>
-  &lt;label for="config"&gt;
-    Advanced config
-    &lt;textarea 
-      name="config" 
-      id="config"&gt;&lt;/textarea&gt;
+<mark>&lt;form-show-if conditions=&quot;feature-type=advanced&quot;&gt;</mark>
+  &lt;label for=&quot;config&quot;
+    &gt;Advanced configuration
+    &lt;textarea name=&quot;config&quot; id=&quot;config&quot; rows=&quot;3&quot;&gt;&lt;/textarea&gt;
   &lt;/label&gt;
 <mark>&lt;/form-show-if&gt;</mark></code></pre>
 							</micro-lighter>
@@ -1038,15 +1035,12 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- Real-World Example -->
-			<section>
+			<section class="demo-section" id="real-world-example">
 				<h2>Real-World Example</h2>
 				<p>A complete contact form demonstrating practical usage.</p>
-
-				<div
+				<section
 					class="demo-section"
 					id="contact-form-with-conditional-fields"
 				>
@@ -1055,6 +1049,7 @@
 						This form collects contact preferences and conditionally
 						shows contact detail fields.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
 							<h4 data-demo-tab="code" hidden>Code</h4>
@@ -1065,47 +1060,34 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Contact Form with Conditional Fields code 14"
 									tabindex="0"
+									aria-label="Contact Form with Conditional Fields code 14"
+									data-language="html"
 								><code>&lt;fieldset&gt;
-    &lt;legend&gt;
-      How should we contact you?
-    &lt;/legend&gt;
-    &lt;label&gt;
-      &lt;input type="checkbox" 
-        name="contact[]" 
-        value="email" /&gt;
-      Email
-    &lt;/label&gt;
-    &lt;label&gt;
-      &lt;input type="checkbox" 
-        name="contact[]" 
-        value="phone" /&gt;
-      Phone
-    &lt;/label&gt;
-  &lt;/fieldset&gt;
+  &lt;legend&gt;How should we contact you?&lt;/legend&gt;
+  &lt;label
+    &gt;&lt;input type=&quot;checkbox&quot; name=&quot;contact[]&quot; value=&quot;email&quot; /&gt;
+    Email&lt;/label
+  &gt;
+  &lt;label
+    &gt;&lt;input type=&quot;checkbox&quot; name=&quot;contact[]&quot; value=&quot;phone&quot; /&gt;
+    Phone&lt;/label
+  &gt;
+&lt;/fieldset&gt;
 
-  <mark>&lt;form-show-if
-    conditions="contact[]=email"&gt;</mark>
-    &lt;label for="contact-email"&gt;
-      Email address
-      &lt;input type="email" 
-        name="contact-email" 
-        id="contact-email" /&gt;
-    &lt;/label&gt;
-  <mark>&lt;/form-show-if&gt;</mark>
+<mark>&lt;form-show-if conditions=&quot;contact[]=email&quot;&gt;</mark>
+  &lt;label for=&quot;contact-email&quot;
+    &gt;Email address
+    &lt;input type=&quot;email&quot; name=&quot;contact-email&quot; id=&quot;contact-email&quot; /&gt;
+  &lt;/label&gt;
+<mark>&lt;/form-show-if&gt;</mark>
 
-  <mark>&lt;form-show-if
-    conditions="contact[]=phone"&gt;</mark>
-    &lt;label for="contact-phone"&gt;
-      Phone number
-      &lt;input type="tel" 
-        name="contact-phone" 
-        id="contact-phone" /&gt;
-    &lt;/label&gt;
-  <mark>&lt;/form-show-if&gt;</mark>
-
-</code></pre>
+<mark>&lt;form-show-if conditions=&quot;contact[]=phone&quot;&gt;</mark>
+  &lt;label for=&quot;contact-phone&quot;
+    &gt;Phone number
+    &lt;input type=&quot;tel&quot; name=&quot;contact-phone&quot; id=&quot;contact-phone&quot; /&gt;
+  &lt;/label&gt;
+<mark>&lt;/form-show-if&gt;</mark></code></pre>
 							</micro-lighter>
 							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
@@ -1115,7 +1097,7 @@
 										<input
 											type="text"
 											name="name"
-											required
+											required=""
 										/>
 									</label>
 
@@ -1168,7 +1150,7 @@
 										<textarea
 											name="message"
 											id="message"
-											required
+											required=""
 											rows="4"
 										></textarea>
 									</label>
@@ -1179,32 +1161,28 @@
 							</div>
 						</tabbed-interface>
 					</div>
-				</div>
+				</section>
 			</section>
-
-			<!-- API Reference -->
 			<section class="api-reference">
 				<h2>API Reference</h2>
 				<p>
 					For complete documentation of attributes, behavior, and
 					browser support, see the
-					<a href="../">README</a>.
+					<a
+						href="https://github.com/aarongustafson/form-show-if/blob/main/README.md"
+						>README</a
+					>.
 				</p>
 			</section>
 		</main>
-
 		<footer>
 			<p>
 				Made with ❤️ by
 				<a href="https://github.com/aarongustafson">Aaron Gustafson</a>.
-				View the source on
-				<a href="https://github.com/aarongustafson/form-show-if"
-					>GitHub</a
-				>.
 			</p>
 		</footer>
-
 		<script src="../define.js" type="module"></script>
+
 		<script type="module" src="./code-examples.js"></script>
 	</body>
 </html>

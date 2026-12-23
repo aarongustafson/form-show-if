@@ -1,0 +1,21 @@
+{
+	"id": "disabled-class",
+	"title": "Disabled Class",
+	"description": "disabled-class/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Disabled Class code 8",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "disabled-class/example.html"
+	},
+	"sources": [
+		{
+			"file": "disabled-class/example.html",
+			"language": "html",
+			"include": ["L2-L19"]
+		}
+	]
+}

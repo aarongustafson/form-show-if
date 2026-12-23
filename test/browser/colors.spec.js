@@ -15,9 +15,7 @@ const read = (path) =>
 const source = await read('form-show-if.js');
 const definition = await read('define.js');
 const css = await readDemoStyles();
-const stateStyles = (await read('demo/styles.css'))
-	.match(/:where\(\.demo\)[\s\S]*?(?=\n@media)/)[0]
-	.replaceAll(':where(.demo) ', '');
+const stateStyles = await read('examples/class-styles.css');
 const readme = await read('README.md');
 const tokens = [
 	'Canvas',
@@ -390,17 +388,19 @@ for (const example of ['live', 'copyable', 'README']) {
 								.filter({ hasText: '.disabled label' })
 								.textContent()
 						).match(/<style>([\s\S]*?)<\/style>/)[1];
-			await page
-				.locator('link[href="./styles.css"]')
-				.evaluate(async (link, replacement) => {
+			await page.locator('link[href="./styles.css"]').evaluate(
+				async (link, { original, replacement }) => {
 					const styles = await (await fetch(link.href)).text();
+					if (!styles.includes(original))
+						throw new Error(
+							'Authored state styles are missing from the demo.',
+						);
 					const style = document.createElement('style');
-					style.textContent = styles.replace(
-						/:where\(\.demo\)[\s\S]*?(?=\n@media)/,
-						replacement,
-					);
+					style.textContent = styles.replace(original, replacement);
 					link.replaceWith(style);
-				}, css);
+				},
+				{ original: stateStyles, replacement: css },
+			);
 		}
 		const host = page.locator('form-show-if[conditions="email5=*"]');
 		await expect(host.locator('label')).toHaveCSS(

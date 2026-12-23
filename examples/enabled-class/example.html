@@ -1,0 +1,17 @@
+<form action="#">
+	<label
+		>Email address
+		<input type="email" name="email4" />
+	</label>
+	<form-show-if conditions="email4=*" enabled-class="enabled">
+		<label for="company"
+			>Company
+			<input
+				name="company"
+				id="company"
+				aria-describedby="company-state"
+			/>
+		</label>
+		<small id="company-state" class="state-on">Available</small>
+	</form-show-if>
+</form>

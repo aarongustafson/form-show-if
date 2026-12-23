@@ -1,0 +1,21 @@
+{
+	"id": "both-classes",
+	"title": "Both Classes",
+	"description": "both-classes/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Both Classes code 9",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "both-classes/example.html"
+	},
+	"sources": [
+		{
+			"file": "both-classes/example.html",
+			"language": "html",
+			"include": ["L2-L24"]
+		}
+	]
+}

@@ -1,0 +1,21 @@
+{
+	"id": "label-wrapping-input",
+	"title": "Label Wrapping Input",
+	"description": "label-wrapping-input/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Label Wrapping Input code 12",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "label-wrapping-input/example.html"
+	},
+	"sources": [
+		{
+			"file": "label-wrapping-input/example.html",
+			"language": "html",
+			"include": ["L2-L11"]
+		}
+	]
+}

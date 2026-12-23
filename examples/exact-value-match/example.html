@@ -1,0 +1,14 @@
+<form action="#">
+	<label
+		>Email address
+		<input type="email" name="email3" />
+	</label>
+
+	<form-show-if conditions="email3=foo@bar.tld">
+		<label for="secret"
+			>Secret code
+			<input name="secret" id="secret" />
+			<small>Try entering "foo@bar.tld" as the email address</small>
+		</label>
+	</form-show-if>
+</form>

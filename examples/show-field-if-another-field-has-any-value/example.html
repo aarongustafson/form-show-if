@@ -1,0 +1,14 @@
+<form action="#">
+	<label
+		>Email address
+		<input type="email" name="email" />
+	</label>
+
+	<form-show-if conditions="email=*">
+		<label for="phone"
+			>Phone number
+			<input name="phone" id="phone" type="tel" />
+			<small>This field appears when the email field is filled out</small>
+		</label>
+	</form-show-if>
+</form>
