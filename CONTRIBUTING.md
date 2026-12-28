@@ -12,6 +12,39 @@ to stage the public site in `_site/`. The catalog supplies inline examples to
 Storybook without changing their native form ownership. The two CDN examples
 remain standalone so they can demonstrate their own registration.
 
+## Development Setup
+
+Use Node.js 26 and npm 12.2.3, the version declared in `package.json`.
+Install from the lockfile with
+`npm ci --strict-allow-scripts --allow-git=none --allow-remote=none`.
+Run `npm run lint`, `npm run test:run`, and any declared `npm run test:types`
+before opening a PR. Existing browser checks still apply.
+
+### Dependency install scripts
+
+CI checks a clean install with npm 12 on Linux and macOS. It rejects
+unreviewed dependency install scripts and disallows Git and remote URL
+dependencies. npm 12 requires Node.js 22.22.2, 24.15.0, or newer compatible
+releases; CI uses Node.js 26. The `packageManager` field records the tested
+npm version; it doesn't install that version for you. This development
+toolchain doesn't change the component's runtime requirements.
+
+When dependencies change, run `npm install-scripts ls`.
+Review each script before allowing it with
+`npm install-scripts approve <package>` or denying it with
+`npm install-scripts deny <package>`,
+and commit the resulting `allowScripts` policy. Approvals are version-pinned
+by default; denials apply to every version, so revisit them when updating those
+packages. Do not approve all scripts without reviewing them. npm 12 normally
+skips unapproved scripts without failing the install; CI uses
+`--strict-allow-scripts` to make unreviewed scripts fail instead.
+
+This project denies `fsevents` and `unrs-resolver` install scripts. The former
+ships a prebuilt macOS binary, while the latter's postinstall attempts to
+recover missing optional native bindings by downloading them. Install optional
+dependencies normally rather than relying on that recovery; a platform without
+the required binding may need a separately reviewed solution.
+
 <!-- native-attribute-guidance:start f993ea9cba69b3bd285b0896205c9c6c41228cca -->
 
 ## Native attribute provenance
