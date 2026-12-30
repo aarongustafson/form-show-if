@@ -5,7 +5,7 @@
 		"package": "@aarongustafson/form-show-if",
 		"tagName": "form-show-if",
 		"registrationExport": "./define.js",
-		"version": "3.3.0"
+		"version": "3.4.0"
 	},
 	"styles": ":where(.demo, .component-story) fieldset,\n:where(.demo, .component-story) form-show-if:not([hidden]) {\n\tmin-inline-size: 0;\n}\n\n:where(.demo, .component-story) form-show-if:not([hidden]) {\n\tdisplay: block;\n}\n\n.component-story .visibly-hidden {\n\tposition: absolute;\n\tinline-size: 1px;\n\tblock-size: 1px;\n\toverflow: hidden;\n\tclip-path: inset(50%);\n\twhite-space: nowrap;\n}\n\n@media (max-width: 600px) {\n\t:where(.demo, .component-story) button[type='submit'],\n\t:where(.demo, .component-story) button[type='reset'] {\n\t\tmax-inline-size: 100%;\n\t\tpadding: 0.5rem 1rem;\n\t}\n\n\t:where(.demo, .component-story) .other-radio,\n\t:where(.demo, .component-story) .other-checkbox {\n\t\tflex-wrap: wrap;\n\t}\n\n\t:where(.demo, .component-story) .other-radio form-show-if,\n\t:where(.demo, .component-story) .other-checkbox form-show-if {\n\t\tflex-basis: 100%;\n\t}\n}\n\nform-show-if.enabled label,\nform-show-if[disabled-class='disabled'] label,\nform-show-if.disabled label {\n\toutline: 2px solid currentColor;\n\toutline-offset: 0.25rem;\n\tbackground: Canvas;\n\tcolor: CanvasText;\n\tborder-inline-start: 0.25rem solid #17652e;\n\tpadding: 0.75rem;\n}\n\nform-show-if.disabled label {\n\toutline-style: dashed;\n\tborder-inline-start-color: #982b39;\n}\n\nform-show-if .state-off,\nform-show-if.disabled .state-on {\n\tdisplay: none;\n}\n\nform-show-if.disabled .state-off {\n\tdisplay: inline;\n}\n",
 	"publicFiles": [
@@ -374,8 +374,8 @@
 				{
 					"file": "esm/registration.html",
 					"language": "html",
-					"code": "<script type=\"module\">\n  import { FormShowIfElement } from 'https://esm.sh/@aarongustafson/form-show-if@3.3.0/form-show-if.js?bundle&target=es2022';\n\n  if (!customElements.get('form-show-if')) {\n    customElements.define('form-show-if', FormShowIfElement);\n  }\n</script>",
-					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { FormShowIfElement } from 'https://esm.sh/@aarongustafson/form-show-if@3.3.0/form-show-if.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('form-show-if')) {\n    customElements.define('form-show-if', FormShowIfElement);\n  }\n&lt;/script&gt;</mark>"
+					"code": "<script type=\"module\">\n  import { FormShowIfElement } from 'https://esm.sh/@aarongustafson/form-show-if@3.4.0/form-show-if.js?bundle&target=es2022';\n\n  if (!customElements.get('form-show-if')) {\n    customElements.define('form-show-if', FormShowIfElement);\n  }\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { FormShowIfElement } from 'https://esm.sh/@aarongustafson/form-show-if@3.4.0/form-show-if.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('form-show-if')) {\n    customElements.define('form-show-if', FormShowIfElement);\n  }\n&lt;/script&gt;</mark>"
 				},
 				{
 					"file": "manual-registration/example.html",
