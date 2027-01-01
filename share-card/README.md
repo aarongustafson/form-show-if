@@ -44,6 +44,10 @@ separate blank page, preserving the composition's Content Security Policy.
 Once exports are installed, staging-cleanup failures produce a warning with
 the staging path; they don't turn the completed export into a failed capture.
 
+Dedicated and shared workers aren't supported during capture. An additional
+`worker-src 'none'` policy blocks their creation without replacing authored CSP.
+Service workers are also disabled. Production component behavior isn't changed.
+
 Install the component's locked development dependencies and the Chromium
 browser matching its declared Playwright version. Serve the repository root
 from an HTTP server bound to `127.0.0.1`.
