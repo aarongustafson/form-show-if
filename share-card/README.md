@@ -39,6 +39,11 @@ decoding each have a 10-second deadline. Hidden and off-canvas images aren't
 decoded. The pointer starts in a margin before `setup`, which may move it to
 preserve an intentional hover state through capture.
 
+Upstream HTTP fetches have their own 10-second timeout. Resizing runs in a
+separate blank page, preserving the composition's Content Security Policy.
+Once exports are installed, staging-cleanup failures produce a warning with
+the staging path; they don't turn the completed export into a failed capture.
+
 Install the component's locked development dependencies and the Chromium
 browser matching its declared Playwright version. Serve the repository root
 from an HTTP server bound to `127.0.0.1`.
