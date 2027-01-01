@@ -33,6 +33,12 @@ It isn't a ready-made card or proof that enhancement works.
 
 ## Capture
 
+Use direct local URLs: the runner refuses all HTTP redirects and external
+HTTP or WebSocket connections. Navigation, font readiness, and visible-image
+decoding each have a 10-second deadline. Hidden and off-canvas images aren't
+decoded. The pointer starts in a margin before `setup`, which may move it to
+preserve an intentional hover state through capture.
+
 Install the component's locked development dependencies and the Chromium
 browser matching its declared Playwright version. Serve the repository root
 from an HTTP server bound to `127.0.0.1`.
