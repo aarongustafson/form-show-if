@@ -25,6 +25,7 @@ export default [
 			'**/*.test.js',
 			'test/**/*.js',
 			'scripts/**/*.js',
+			'share-card/*.mjs',
 			'vitest.config.js',
 		],
 		rules: {
