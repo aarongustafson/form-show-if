@@ -1,9 +1,9 @@
 {
 	"schemaVersion": 1,
 	"repository": "aarongustafson/web-component-starter",
-	"revision": "81679b2bb8f1f1e2eeb15fef9ed57e0a392104ba",
+	"revision": "85a41e221bfbf11e88097ee81936007153063523",
 	"files": {
-		"share-card/capture-core.mjs": "1a50be25e3e18ece21821d5175e88afb9fefe5ef99ea161d9f6dc198166c936c",
+		"share-card/capture-core.mjs": "8a7810e04291333dd5fb3890f77de59b414c0c971cbcfdb6e212210361a5334e",
 		"share-card/theme.css": "5dc964ab89cc9852d0d1030b9a93888be6f9a64e5e112ce87c4a4aa2bb3f6302"
 	}
 }
